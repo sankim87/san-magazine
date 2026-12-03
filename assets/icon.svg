@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#1B1A1F"/>
+  <rect x="12" y="12" width="104" height="104" rx="20" stroke="#F5F3EE" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M34 40C34 36.6863 36.6863 34 40 34H88C91.3137 34 94 36.6863 94 40V46C94 49.3137 91.3137 52 88 52H40C36.6863 52 34 49.3137 34 46V40Z" fill="#E11D48" fill-opacity="0.9"/>
+  <text x="64" y="88" text-anchor="middle" fill="#F5F3EE" font-family="Georgia, 'Noto Serif KR', serif" font-size="38" font-weight="700" letter-spacing="-1">S·B</text>
+  <circle cx="96" cy="34" r="6" fill="#F5F3EE"/>
+</svg>

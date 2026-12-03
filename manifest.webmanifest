@@ -1,0 +1,20 @@
+{
+  "name": "상식 비틀기 매거진",
+  "short_name": "상식 비틀기",
+  "description": "매일 아침 당연한 생각을 뒤집는 1일 1호 에디토리얼 매거진 아카이브",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F3EE",
+  "theme_color": "#1B1A1F",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

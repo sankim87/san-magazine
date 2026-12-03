@@ -1,0 +1,199 @@
+/*
+ * 상식 비틀기 매거진 - PC / 모바일 반응형 가독성 보정 스타일시트
+ * html.san-enhanced 가 적용된 상태에서만 동작하므로 "원본" 토글로 즉시 비교 가능합니다.
+ */
+
+html.san-enhanced {
+  --san-scale: 1;
+  --san-page-max: 920px;
+  --san-page-pad-x: 56px;
+  font-size: calc(15.5px * var(--san-scale, 1)) !important;
+  line-height: 1.74 !important;
+  overflow-x: hidden !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.san-enhanced body {
+  overflow-x: hidden !important;
+  margin: 0 !important;
+}
+
+html.san-enhanced * {
+  box-sizing: border-box;
+}
+
+html.san-enhanced[data-san-width="compact"] {
+  --san-page-max: 740px;
+  --san-page-pad-x: 40px;
+}
+
+html.san-enhanced[data-san-width="standard"] {
+  --san-page-max: 920px;
+  --san-page-pad-x: 56px;
+}
+
+html.san-enhanced[data-san-width="wide"] {
+  --san-page-max: 1120px;
+  --san-page-pad-x: 64px;
+}
+
+html.san-enhanced img,
+html.san-enhanced svg {
+  max-width: 100%;
+  height: auto;
+}
+
+html.san-enhanced .svg-wrap svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   PC / 데스크톱 (>= 960px): 과도한 vw 폰트 확대 억제 및 읽기 폭 제한
+   ========================================================================== */
+@media (min-width: 960px) {
+  html.san-enhanced .page {
+    max-width: var(--san-page-max, 920px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 48px var(--san-page-pad-x, 56px) 80px !important;
+  }
+
+  /* .full-band의 음수 마진이 .page 패딩과 정확히 일치하도록 보정 */
+  html.san-enhanced .full-band {
+    margin-left: calc(-1 * var(--san-page-pad-x, 56px)) !important;
+    margin-right: calc(-1 * var(--san-page-pad-x, 56px)) !important;
+    padding-left: var(--san-page-pad-x, 56px) !important;
+    padding-right: var(--san-page-pad-x, 56px) !important;
+    border-radius: 16px !important;
+  }
+
+  html.san-enhanced h1 {
+    font-size: clamp(1.95rem, 2.5vw, 2.5rem) !important;
+    line-height: 1.24 !important;
+  }
+
+  html.san-enhanced .deck {
+    font-size: 1.06rem !important;
+    line-height: 1.68 !important;
+    max-width: 60ch !important;
+  }
+
+  html.san-enhanced .sec-header h2,
+  html.san-enhanced h2.standalone,
+  html.san-enhanced .full-band h2 {
+    font-size: clamp(1.3rem, 1.75vw, 1.58rem) !important;
+    line-height: 1.32 !important;
+  }
+
+  html.san-enhanced .pull-quote {
+    font-size: clamp(1.18rem, 1.55vw, 1.42rem) !important;
+    line-height: 1.52 !important;
+    max-width: 52ch !important;
+  }
+
+  html.san-enhanced .fig-title {
+    font-size: 1rem !important;
+  }
+
+  html.san-enhanced .sec {
+    margin-top: 56px !important;
+  }
+
+  html.san-enhanced .hero-figure img,
+  html.san-enhanced .section-figure img {
+    max-height: 520px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* 좁게(compact: 740px) 모드에서는 다단 헤더가 답답해지지 않도록 유연하게 배치 */
+  html.san-enhanced[data-san-width="compact"] .sec-header {
+    display: block !important;
+  }
+
+  html.san-enhanced[data-san-width="compact"] .sec-header h2 {
+    margin-bottom: 10px !important;
+  }
+
+  html.san-enhanced[data-san-width="compact"] .sec-header .sec-lead {
+    max-width: 62ch;
+  }
+}
+
+/* ==========================================================================
+   태블릿 (641px ~ 959px)
+   ========================================================================== */
+@media (min-width: 641px) and (max-width: 959px) {
+  html.san-enhanced {
+    --san-page-pad-x: 28px;
+  }
+
+  html.san-enhanced .page {
+    padding: 36px 28px 72px !important;
+  }
+
+  html.san-enhanced .full-band {
+    margin-left: -28px !important;
+    margin-right: -28px !important;
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+
+  html.san-enhanced h1 {
+    font-size: clamp(1.8rem, 3.6vw, 2.25rem) !important;
+    line-height: 1.24 !important;
+  }
+
+  html.san-enhanced .sec-header h2,
+  html.san-enhanced h2.standalone,
+  html.san-enhanced .full-band h2 {
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem) !important;
+    line-height: 1.32 !important;
+  }
+
+  html.san-enhanced .pull-quote {
+    font-size: clamp(1.15rem, 2.2vw, 1.35rem) !important;
+    line-height: 1.5 !important;
+  }
+}
+
+/* ==========================================================================
+   모바일 (<= 640px): 기존 모바일 최적화 감성을 살리면서 가독성과 여백 정리
+   ========================================================================== */
+@media (max-width: 640px) {
+  html.san-enhanced {
+    --san-page-pad-x: 18px;
+    font-size: calc(15px * var(--san-scale, 1)) !important;
+  }
+
+  html.san-enhanced .page {
+    padding: 28px 18px 64px !important;
+  }
+
+  html.san-enhanced .full-band {
+    margin-left: -18px !important;
+    margin-right: -18px !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+
+  html.san-enhanced h1 {
+    font-size: clamp(1.65rem, 6.2vw, 2.15rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  html.san-enhanced .sec-header h2,
+  html.san-enhanced h2.standalone,
+  html.san-enhanced .full-band h2 {
+    font-size: clamp(1.25rem, 4.8vw, 1.5rem) !important;
+    line-height: 1.32 !important;
+  }
+
+  html.san-enhanced .pull-quote {
+    font-size: clamp(1.1rem, 4.2vw, 1.32rem) !important;
+    line-height: 1.5 !important;
+  }
+}
