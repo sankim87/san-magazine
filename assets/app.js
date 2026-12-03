@@ -4,12 +4,14 @@
   const STORAGE_KEY = 'san_mag_prefs_v1';
   const FONT_STEPS = [0.85, 0.92, 1, 1.08, 1.16, 1.25];
   const VALID_WIDTHS = ['compact', 'standard', 'wide'];
+  const VALID_VIEWS = ['magazine', 'index'];
 
   const DEFAULT_PREFS = {
     fontScale: 1,
     pcWidth: 'standard',
     enhanced: true,
     portalTheme: 'light',
+    archiveView: 'magazine',
     readIds: [],
     bookmarkIds: []
   };
@@ -22,6 +24,7 @@
     filterStatus: 'all',
     filterCategory: 'all',
     searchQuery: '',
+    searchOpen: false,
     currentIssueId: null,
     frameCleanup: null,
     toastTimer: null
@@ -30,22 +33,32 @@
   const dom = {
     portalView: document.getElementById('portalView'),
     readerView: document.getElementById('readerView'),
-    issueStats: document.getElementById('issueStats'),
-    lastUpdatedBadge: document.getElementById('lastUpdatedBadge'),
+    todayDateText: document.getElementById('todayDateText'),
+    volIssueText: document.getElementById('volIssueText'),
+    searchToggleBtn: document.getElementById('searchToggleBtn'),
     themeToggleBtn: document.getElementById('themeToggleBtn'),
     themeToggleLabel: document.getElementById('themeToggleLabel'),
+    searchDrawer: document.getElementById('searchDrawer'),
     searchInput: document.getElementById('searchInput'),
+    searchCountMeta: document.getElementById('searchCountMeta'),
     clearSearchBtn: document.getElementById('clearSearchBtn'),
-    statusTabs: Array.from(document.querySelectorAll('.status-tab')),
+    closeSearchBtn: document.getElementById('closeSearchBtn'),
+    statusTabs: Array.from(document.querySelectorAll('.dept-tab')),
     categoryChips: document.getElementById('categoryChips'),
     heroSection: document.getElementById('heroSection'),
+    quoteBand: document.getElementById('quoteBand'),
     archiveSection: document.getElementById('archiveSection'),
+    archiveKicker: document.getElementById('archiveKicker'),
     archiveHeading: document.getElementById('archiveHeading'),
     archiveCount: document.getElementById('archiveCount'),
+    viewBtns: Array.from(document.querySelectorAll('.view-btn')),
     archiveGrid: document.getElementById('archiveGrid'),
     noResultsState: document.getElementById('noResultsState'),
     resetFiltersBtn: document.getElementById('resetFiltersBtn'),
     emptyState: document.getElementById('emptyState'),
+    colophonIssueCount: document.getElementById('colophonIssueCount'),
+    colophonUpdated: document.getElementById('colophonUpdated'),
+    colophonLatestBtn: document.getElementById('colophonLatestBtn'),
     readProgress: document.getElementById('readProgress'),
     backToPortalBtn: document.getElementById('backToPortalBtn'),
     issueSelect: document.getElementById('issueSelect'),
@@ -80,6 +93,7 @@
         pcWidth: VALID_WIDTHS.includes(parsed.pcWidth) ? parsed.pcWidth : 'standard',
         enhanced: typeof parsed.enhanced === 'boolean' ? parsed.enhanced : true,
         portalTheme: parsed.portalTheme === 'dark' ? 'dark' : 'light',
+        archiveView: VALID_VIEWS.includes(parsed.archiveView) ? parsed.archiveView : 'magazine',
         readIds: Array.isArray(parsed.readIds) ? parsed.readIds : [],
         bookmarkIds: Array.isArray(parsed.bookmarkIds) ? parsed.bookmarkIds : []
       };
@@ -113,6 +127,20 @@
     return fallback;
   }
 
+  function formatKoreanToday() {
+    try {
+      return new Intl.DateTimeFormat('ko-KR', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        weekday: 'short'
+      }).format(new Date());
+    } catch (_err) {
+      const d = new Date();
+      return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    }
+  }
+
   function showToast(message) {
     if (!dom.toast) return;
     dom.toast.textContent = message;
@@ -127,7 +155,7 @@
     const isDark = state.prefs.portalTheme === 'dark';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     if (dom.themeToggleLabel) {
-      dom.themeToggleLabel.textContent = isDark ? '라이트 모드' : '다크 모드';
+      dom.themeToggleLabel.textContent = isDark ? '주간 판' : '야간 판';
     }
   }
 
@@ -243,6 +271,7 @@
           issue.title,
           issue.shortTitle,
           issue.deck,
+          issue.pullQuote,
           issue.fieldRaw,
           issue.conventionalWisdom,
           issue.twistIdea,
@@ -264,24 +293,51 @@
       return;
     }
     const buttons = [
-      `<button type="button" class="chip-btn${state.filterCategory === 'all' ? ' is-active' : ''}" data-category="all">모든 분야</button>`
+      `<button type="button" class="dept-chip${state.filterCategory === 'all' ? ' is-active' : ''}" data-category="all">모든 분야</button>`
     ];
     for (const cat of categories) {
       const active = state.filterCategory === cat.name ? ' is-active' : '';
       buttons.push(
-        `<button type="button" class="chip-btn${active}" data-category="${escapeHtml(cat.name)}">${escapeHtml(cat.name)} (${cat.count})</button>`
+        `<button type="button" class="dept-chip${active}" data-category="${escapeHtml(cat.name)}">${escapeHtml(cat.name)} (${cat.count})</button>`
       );
     }
     dom.categoryChips.innerHTML = buttons.join('');
   }
 
+  function buildTypoPosterHtml(issue) {
+    const p = issue.palette || {};
+    const bandBg = sanitizeCssColor(p.bandBg, '#1B1A26');
+    const bandInk = sanitizeCssColor(p.bandInk, '#F4F3F8');
+    const accent = sanitizeCssColor(p.accent2 || p.accent, '#E11D48');
+    const numDisplay = String(issue.number || issue.id || '01').padStart(2, '0');
+    const shortLabel = issue.shortTitle || issue.title || '상식 비틀기';
+
+    return `
+      <div class="typo-poster" style="--poster-bg:${bandBg}; --poster-ink:${bandInk}; --poster-accent:${accent};">
+        <div class="typo-poster-top">
+          <span>ISSUE ${escapeHtml(issue.number || issue.id)}</span>
+          <span>${escapeHtml(issue.date || '')}</span>
+        </div>
+        <div class="typo-poster-num">${escapeHtml(numDisplay)}</div>
+        <h3 class="typo-poster-title">${escapeHtml(shortLabel)}</h3>
+      </div>
+    `;
+  }
+
+  function renderCoverMediaHtml(issue, loadingMode) {
+    const coverPath = issue.cover ? './' + String(issue.cover).replace(/^\.?\//, '') : '';
+    if (!coverPath) {
+      return buildTypoPosterHtml(issue);
+    }
+    const altText = escapeHtml(issue.shortTitle || issue.title || '매거진 커버 일러스트');
+    return `<img class="cover-img js-cover-img" src="${escapeHtml(coverPath)}" alt="${altText}" loading="${loadingMode}" data-issue-id="${escapeHtml(issue.id)}">`;
+  }
+
   function renderHero(latestIssue) {
     const p = latestIssue.palette || {};
     const paper = sanitizeCssColor(p.paper, '#F2F1F6');
-    const ink = sanitizeCssColor(p.ink, '#18181B');
-    const ink2 = sanitizeCssColor(p.ink2, '#3F3F46');
-    const mute = sanitizeCssColor(p.mute, '#646472');
     const accent = sanitizeCssColor(p.accent, '#3730A3');
+    const bandBg = sanitizeCssColor(p.bandBg, '#1B1A26');
 
     const saved = isBookmarked(latestIssue.id);
     const read = isRead(latestIssue.id);
@@ -290,111 +346,199 @@
     const twist = latestIssue.twistIdea || latestIssue.deck || '';
 
     dom.heroSection.innerHTML = `
-      <article class="hero-card" style="background:${paper}; --issue-accent:${accent}; --issue-ink:${ink}; --issue-ink-2:${ink2}; --issue-mute:${mute};">
-        <div class="hero-meta-row">
-          <div class="hero-badges">
-            <span class="issue-no-pill">NO. ${escapeHtml(latestIssue.number || latestIssue.id)}</span>
-            <span class="latest-pill">LATEST ISSUE</span>
-            ${read ? '<span class="latest-pill">읽음</span>' : ''}
+      <article class="cover-spread" style="--issue-paper:${paper}; --issue-accent:${accent}; --issue-band-bg:${bandBg};">
+        <div class="cover-plate-wrap">
+          <div class="cover-mat" data-open-id="${escapeHtml(latestIssue.id)}">
+            <div class="cover-media-frame">
+              ${renderCoverMediaHtml(latestIssue, 'eager')}
+            </div>
           </div>
-          <span class="issue-date-txt">${escapeHtml(latestIssue.date || '')}</span>
+          <div class="cover-caption-row">
+            <span class="mono-meta">COVER PLATE · ISSUE NO. ${escapeHtml(latestIssue.number || latestIssue.id)}</span>
+            <span class="mono-meta">${escapeHtml(latestIssue.date || '')}</span>
+          </div>
         </div>
 
-        ${fieldLabel ? `<div class="field-line">${escapeHtml(fieldLabel)}</div>` : ''}
-
-        <h2 class="hero-headline">${escapeHtml(latestIssue.title || latestIssue.shortTitle)}</h2>
-        ${latestIssue.deck ? `<p class="hero-deck">${escapeHtml(latestIssue.deck)}</p>` : ''}
-
-        ${(wisdom || twist) ? `
-          <div class="hero-contrast">
-            ${wisdom ? `
-              <div class="contrast-box">
-                <span class="contrast-label">기존 상식</span>
-                <p>${escapeHtml(wisdom)}</p>
-              </div>
-            ` : ''}
-            ${twist ? `
-              <div class="contrast-box is-twist">
-                <span class="contrast-label">상식 비틀기</span>
-                <p>${escapeHtml(twist)}</p>
-              </div>
-            ` : ''}
+        <div class="cover-lead">
+          <div class="cover-kicker-row">
+            <span class="cover-badge">COVER STORY</span>
+            ${fieldLabel ? `<span class="cover-field">${escapeHtml(fieldLabel)}</span>` : ''}
+            ${read ? '<span class="mono-meta">· 완독</span>' : ''}
           </div>
-        ` : ''}
 
-        <div class="hero-footer">
-          <div class="hero-meta-left">
-            <span>약 ${Number(latestIssue.readingMinutes) || 4}분 읽기</span>
-          </div>
-          <div class="hero-actions">
-            <button type="button" class="bookmark-btn${saved ? ' is-saved' : ''}" data-bookmark-id="${escapeHtml(latestIssue.id)}" aria-label="북마크 토글" title="북마크">
-              ${saved ? '★' : '☆'}
-            </button>
-            <button type="button" class="hero-cta-btn" data-open-id="${escapeHtml(latestIssue.id)}">
-              <span>이번 호 읽기</span>
-              <span aria-hidden="true">→</span>
-            </button>
+          <h2 class="cover-headline" data-open-id="${escapeHtml(latestIssue.id)}">${escapeHtml(latestIssue.title || latestIssue.shortTitle)}</h2>
+          ${latestIssue.deck ? `<p class="cover-deck">${escapeHtml(latestIssue.deck)}</p>` : ''}
+
+          ${(wisdom || twist) ? `
+            <div class="editorial-contrast">
+              ${wisdom ? `
+                <div class="contrast-entry">
+                  <span class="contrast-tag">CONVENTIONAL · 기존 상식</span>
+                  <p>${escapeHtml(wisdom)}</p>
+                </div>
+              ` : ''}
+              ${twist ? `
+                <div class="contrast-entry is-twist">
+                  <span class="contrast-tag">TWIST · 상식 비틀기</span>
+                  <p>${escapeHtml(twist)}</p>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <div class="cover-actions-row">
+            <div class="cover-meta-line">
+              <span class="mono-meta">NO. ${escapeHtml(latestIssue.number || latestIssue.id)}</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="mono-meta">약 ${Number(latestIssue.readingMinutes) || 4}분 읽기</span>
+            </div>
+
+            <div class="cover-cta-group">
+              <button type="button" class="editorial-ghost-btn${saved ? ' is-saved' : ''}" data-bookmark-id="${escapeHtml(latestIssue.id)}">
+                <span>${saved ? '★ 저장됨' : '☆ 저장'}</span>
+              </button>
+              <button type="button" class="editorial-cta-btn" data-open-id="${escapeHtml(latestIssue.id)}">
+                <span>기사 전문 읽기</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </div>
       </article>
     `;
   }
 
-  function renderArchiveCard(issue) {
+  function renderQuoteBand(latestIssue) {
+    const quote = latestIssue.pullQuote || latestIssue.freshPoint || latestIssue.twistIdea || '';
+    if (!quote) {
+      dom.quoteBand.hidden = true;
+      dom.quoteBand.innerHTML = '';
+      return;
+    }
+
+    const p = latestIssue.palette || {};
+    const bandBg = sanitizeCssColor(p.bandBg, '#1B1A26');
+    const bandInk = sanitizeCssColor(p.bandInk, '#F4F3F8');
+    const bandAccent = sanitizeCssColor(p.accent2 || p.accent, '#E11D48');
+    const refTitle = latestIssue.shortTitle || latestIssue.title || '';
+
+    dom.quoteBand.style.setProperty('--band-bg', bandBg);
+    dom.quoteBand.style.setProperty('--band-ink', bandInk);
+    dom.quoteBand.style.setProperty('--band-accent', bandAccent);
+
+    dom.quoteBand.innerHTML = `
+      <div class="quote-band-inner">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote class="quote-text">${escapeHtml(quote)}</blockquote>
+        <div class="quote-attribution">— NO. ${escapeHtml(latestIssue.number || latestIssue.id)} 「${escapeHtml(refTitle)}」 중에서</div>
+        <button type="button" class="quote-link-btn" data-open-id="${escapeHtml(latestIssue.id)}">이 호수 펼치기 →</button>
+      </div>
+    `;
+    dom.quoteBand.hidden = false;
+  }
+
+  function renderMagazineEntry(issue) {
+    const p = issue.palette || {};
+    const paper = sanitizeCssColor(p.paper, '#EFECE4');
+    const accent = sanitizeCssColor(p.accent, '#3730A3');
+    const bandBg = sanitizeCssColor(p.bandBg, '#1B1A26');
+    const saved = isBookmarked(issue.id);
+    const read = isRead(issue.id);
+    const fieldLabel = issue.fieldRaw || (issue.fields || []).join(' · ');
+    const summary = issue.deck || issue.twistIdea || issue.freshPoint || '';
+
+    return `
+      <article class="mag-entry" style="--entry-paper:${paper}; --entry-accent:${accent}; --issue-band-bg:${bandBg};">
+        <div class="mag-entry-plate" data-open-id="${escapeHtml(issue.id)}">
+          ${renderCoverMediaHtml(issue, 'lazy').replace('class="cover-img js-cover-img"', 'class="mag-entry-img js-cover-img"')}
+        </div>
+
+        <div class="mag-entry-meta">
+          <span class="mag-entry-folio"><strong>NO. ${escapeHtml(issue.number || issue.id)}</strong> · ${escapeHtml(issue.date || '')}</span>
+          ${read ? '<span class="read-status-dot">● 완독</span>' : ''}
+        </div>
+
+        ${fieldLabel ? `<div class="mag-entry-field">${escapeHtml(fieldLabel)}</div>` : ''}
+
+        <h3 class="mag-entry-title" data-open-id="${escapeHtml(issue.id)}">${escapeHtml(issue.title || issue.shortTitle)}</h3>
+        ${summary ? `<p class="mag-entry-deck">${escapeHtml(summary)}</p>` : ''}
+
+        <div class="mag-entry-foot">
+          <div class="entry-foot-left">
+            <span class="mono-meta">약 ${Number(issue.readingMinutes) || 4}분</span>
+          </div>
+          <button type="button" class="bookmark-inline-btn${saved ? ' is-saved' : ''}" data-bookmark-id="${escapeHtml(issue.id)}" aria-label="북마크 토글" title="북마크">
+            ${saved ? '★' : '☆'}
+          </button>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderIndexRow(issue) {
     const p = issue.palette || {};
     const accent = sanitizeCssColor(p.accent, '#3730A3');
     const saved = isBookmarked(issue.id);
     const read = isRead(issue.id);
     const fieldLabel = issue.fieldRaw || (issue.fields || []).join(' · ');
-    const summary = issue.twistIdea || issue.deck || issue.freshPoint || '';
+    const subLine = issue.twistIdea || issue.deck || '';
 
     return `
-      <article class="issue-card" style="--card-accent:${accent};">
-        <div class="issue-card-stripe"></div>
-        <div class="issue-card-body">
-          <div class="issue-card-top">
-            <div class="issue-card-meta">
-              <span class="card-num">NO. ${escapeHtml(issue.number || issue.id)}</span>
-              <span>·</span>
-              <span>${escapeHtml(issue.date || '')}</span>
-            </div>
-            <button type="button" class="bookmark-btn card-bookmark-btn${saved ? ' is-saved' : ''}" data-bookmark-id="${escapeHtml(issue.id)}" aria-label="북마크 토글" title="북마크">
-              ${saved ? '★' : '☆'}
-            </button>
-          </div>
-
-          ${fieldLabel ? `<div class="card-field">${escapeHtml(fieldLabel)}</div>` : ''}
-
-          <h3 class="card-title" data-open-id="${escapeHtml(issue.id)}">${escapeHtml(issue.title || issue.shortTitle)}</h3>
-          ${summary ? `<p class="card-twist">${escapeHtml(summary)}</p>` : ''}
-
-          <div class="issue-card-footer">
-            <div class="card-badges">
-              <span class="read-pill${read ? ' is-done' : ''}">${read ? '읽음' : '안 읽음'}</span>
-              <span>${Number(issue.readingMinutes) || 4}분</span>
-            </div>
-            <button type="button" class="card-open-link" data-open-id="${escapeHtml(issue.id)}">읽기 →</button>
-          </div>
+      <article class="index-row" style="--entry-accent:${accent};">
+        <span class="index-no">NO. ${escapeHtml(issue.number || issue.id)}</span>
+        <span class="index-date">${escapeHtml(issue.date || '')}</span>
+        <div class="index-main" data-open-id="${escapeHtml(issue.id)}">
+          <h3 class="index-title">${escapeHtml(issue.title || issue.shortTitle)}${read ? ' <span class="read-status-dot">· 완독</span>' : ''}</h3>
+          ${subLine ? `<p class="index-sub">${escapeHtml(subLine)}</p>` : ''}
         </div>
+        <span class="index-field">${escapeHtml(fieldLabel)}</span>
+        <span class="index-time">${Number(issue.readingMinutes) || 4} MIN</span>
+        <button type="button" class="bookmark-inline-btn${saved ? ' is-saved' : ''}" data-bookmark-id="${escapeHtml(issue.id)}" aria-label="북마크 토글" title="북마크">
+          ${saved ? '★' : '☆'}
+        </button>
       </article>
     `;
   }
 
+  function bindCoverFallbacks(container) {
+    const imgs = container.querySelectorAll('.js-cover-img');
+    for (const img of imgs) {
+      img.addEventListener('error', () => {
+        const id = img.dataset.issueId;
+        const issue = state.issues.find((item) => item.id === id);
+        if (!issue || !img.parentElement) return;
+        img.parentElement.innerHTML = buildTypoPosterHtml(issue);
+      }, { once: true });
+    }
+  }
+
   function renderPortal() {
     const total = state.issues.length;
-    dom.issueStats.textContent = total > 0 ? `총 ${total}호 발행` : '발행 대기 중';
+    if (dom.todayDateText) dom.todayDateText.textContent = formatKoreanToday();
 
-    if (state.updatedAt) {
-      dom.lastUpdatedBadge.textContent = `SYNC ${state.updatedAt.slice(0, 10)}`;
-      dom.lastUpdatedBadge.hidden = false;
+    if (total > 0) {
+      const latest = state.issues[0];
+      dom.volIssueText.textContent = `VOL. 01 · NO. ${latest.number || latest.id}`;
+      dom.colophonIssueCount.textContent = `총 ${total}호`;
+      dom.colophonLatestBtn.hidden = false;
+      dom.colophonLatestBtn.dataset.openId = latest.id;
     } else {
-      dom.lastUpdatedBadge.hidden = true;
+      dom.volIssueText.textContent = 'VOL. 01 · ARCHIVE';
+      dom.colophonIssueCount.textContent = '0호';
+      dom.colophonLatestBtn.hidden = true;
+    }
+
+    dom.colophonUpdated.textContent = state.updatedAt ? state.updatedAt.slice(0, 10) : '-';
+
+    for (const btn of dom.viewBtns) {
+      btn.classList.toggle('is-active', btn.dataset.view === state.prefs.archiveView);
     }
 
     renderCategoryChips();
 
     if (total === 0) {
       dom.heroSection.hidden = true;
+      dom.quoteBand.hidden = true;
       dom.archiveSection.hidden = true;
       dom.noResultsState.hidden = true;
       dom.emptyState.hidden = false;
@@ -409,29 +553,48 @@
       !state.searchQuery.trim();
 
     const filtered = getFilteredIssues();
+    if (state.searchQuery.trim()) {
+      dom.searchCountMeta.textContent = `${filtered.length}건`;
+      dom.searchCountMeta.hidden = false;
+    } else {
+      dom.searchCountMeta.hidden = true;
+    }
+
+    const isIndexView = state.prefs.archiveView === 'index';
+    dom.archiveGrid.classList.toggle('is-index-view', isIndexView);
+
+    const renderItem = isIndexView ? renderIndexRow : renderMagazineEntry;
 
     if (isDefaultFilter) {
       const latest = state.issues[0];
       renderHero(latest);
       dom.heroSection.hidden = false;
+      bindCoverFallbacks(dom.heroSection);
+
+      renderQuoteBand(latest);
 
       const archiveList = state.issues.length > 1 ? state.issues.slice(1) : state.issues;
+      dom.archiveKicker.textContent = state.issues.length > 1 ? 'BACK ISSUES' : 'EDITION ARCHIVE';
       dom.archiveHeading.textContent = state.issues.length > 1 ? '지난 호 아카이브' : '발행된 호수';
       dom.archiveCount.textContent = `${archiveList.length}호`;
-      dom.archiveGrid.innerHTML = archiveList.map(renderArchiveCard).join('');
+      dom.archiveGrid.innerHTML = archiveList.map(renderItem).join('');
       dom.archiveSection.hidden = false;
       dom.noResultsState.hidden = true;
+      if (!isIndexView) bindCoverFallbacks(dom.archiveGrid);
     } else {
       dom.heroSection.hidden = true;
+      dom.quoteBand.hidden = true;
       if (filtered.length === 0) {
         dom.archiveSection.hidden = true;
         dom.noResultsState.hidden = false;
       } else {
-        dom.archiveHeading.textContent = '검색 · 필터 결과';
+        dom.archiveKicker.textContent = 'CURATED SELECTION';
+        dom.archiveHeading.textContent = '선택된 호수';
         dom.archiveCount.textContent = `${filtered.length}호`;
-        dom.archiveGrid.innerHTML = filtered.map(renderArchiveCard).join('');
+        dom.archiveGrid.innerHTML = filtered.map(renderItem).join('');
         dom.archiveSection.hidden = false;
         dom.noResultsState.hidden = true;
+        if (!isIndexView) bindCoverFallbacks(dom.archiveGrid);
       }
     }
   }
@@ -484,14 +647,12 @@
       root.style.removeProperty('--san-scale');
     }
 
-    // 배경색을 이슈의 --paper 변수와 동일하게 동기화
     const computedPaper = getComputedStyle(root).getPropertyValue('--paper').trim();
     const fallbackBg = getComputedStyle(doc.body).backgroundColor;
     dom.readerStage.style.backgroundColor = computedPaper || fallbackBg || '#F5F3EE';
   }
 
   function updateReaderFooterNav(issueIndex) {
-    // issues 배열은 최신순(내림차순: 004, 003, 002, 001)으로 정렬되어 있음
     const olderIssue = issueIndex >= 0 && issueIndex + 1 < state.issues.length ? state.issues[issueIndex + 1] : null;
     const newerIssue = issueIndex > 0 ? state.issues[issueIndex - 1] : null;
 
@@ -658,11 +819,35 @@
     });
   }
 
+  function toggleSearchDrawer(forceOpen) {
+    const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !state.searchOpen;
+    state.searchOpen = nextOpen;
+    dom.searchDrawer.hidden = !nextOpen;
+    dom.searchToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+    if (nextOpen) {
+      dom.searchInput.focus();
+    }
+  }
+
   function bindEvents() {
     dom.themeToggleBtn.addEventListener('click', () => {
       state.prefs.portalTheme = state.prefs.portalTheme === 'dark' ? 'light' : 'dark';
       savePrefs();
       applyPortalTheme();
+    });
+
+    dom.searchToggleBtn.addEventListener('click', () => {
+      toggleSearchDrawer();
+    });
+
+    dom.closeSearchBtn.addEventListener('click', () => {
+      if (state.searchQuery) {
+        state.searchQuery = '';
+        dom.searchInput.value = '';
+        dom.clearSearchBtn.hidden = true;
+        renderPortal();
+      }
+      toggleSearchDrawer(false);
     });
 
     dom.searchInput.addEventListener('input', (e) => {
@@ -675,6 +860,7 @@
       state.searchQuery = '';
       dom.searchInput.value = '';
       dom.clearSearchBtn.hidden = true;
+      dom.searchInput.focus();
       renderPortal();
     });
 
@@ -697,6 +883,16 @@
       renderPortal();
     });
 
+    for (const btn of dom.viewBtns) {
+      btn.addEventListener('click', () => {
+        const nextView = btn.dataset.view;
+        if (!VALID_VIEWS.includes(nextView)) return;
+        state.prefs.archiveView = nextView;
+        savePrefs();
+        renderPortal();
+      });
+    }
+
     dom.resetFiltersBtn.addEventListener('click', () => {
       state.filterStatus = 'all';
       state.filterCategory = 'all';
@@ -711,7 +907,6 @@
       renderPortal();
     });
 
-    // 포털 내 북마크 및 호수 열기 이벤트 위임
     dom.portalView.addEventListener('click', (e) => {
       const bmBtn = e.target.closest('[data-bookmark-id]');
       if (bmBtn) {
@@ -817,7 +1012,16 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (dom.readerView.hidden) return;
+      if (dom.readerView.hidden) {
+        if (e.key === '/' && document.activeElement !== dom.searchInput) {
+          const tag = document.activeElement && document.activeElement.tagName;
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+            e.preventDefault();
+            toggleSearchDrawer(true);
+          }
+        }
+        return;
+      }
       const tag = document.activeElement && document.activeElement.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 

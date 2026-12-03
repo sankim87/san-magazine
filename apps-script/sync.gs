@@ -17,6 +17,7 @@ const CONFIG = {
   GITHUB_REPO: 'san-magazine',
   GITHUB_BRANCH: 'main',
   ISSUES_DIR: 'issues',
+  COVERS_DIR: 'issues/covers',
   INDEX_PATH: 'data/issues.json',
   SHEET_TAB_NAME: '매거진 아카이브 DB',
   MAGAZINE_TITLE: '상식 비틀기',
@@ -103,27 +104,63 @@ function syncMagazines(forceAll) {
       prevRecord.driveFileId !== driveFileId ||
       prevRecord.driveModifiedTime !== driveModifiedTime;
 
-    let htmlMeta = null;
+    const needsMetaBackfill =
+      !prevRecord ||
+      prevRecord.pullQuote === undefined ||
+      !Array.isArray(prevRecord.sections);
 
-    if (needsUpload) {
+    const needsCoverCheck =
+      isForce ||
+      needsUpload ||
+      !prevRecord ||
+      prevRecord.cover === undefined ||
+      (prevRecord.cover && !treeMap[prevRecord.cover]);
+
+    let htmlMeta = null;
+    let coverPath = prevRecord && prevRecord.cover ? prevRecord.cover : null;
+
+    if (needsUpload || needsMetaBackfill || needsCoverCheck) {
       const blob = file.getBlob();
       const bytes = blob.getBytes();
       const htmlText = blob.getDataAsString('UTF-8');
       htmlMeta = extractHtmlMetadata_(htmlText, filename);
 
-      const base64Content = Utilities.base64Encode(bytes);
-      const commitMsg = existingSha
-        ? `chore: update issue ${id} (${filename})`
-        : `feat: publish issue ${id} (${filename})`;
+      if (needsUpload) {
+        const base64Content = Utilities.base64Encode(bytes);
+        const commitMsg = existingSha
+          ? `chore: update issue ${id} (${filename})`
+          : `feat: publish issue ${id} (${filename})`;
 
-      putGithubFileBase64_(token, repoPath, base64Content, commitMsg, existingSha);
-      uploadedCount += 1;
-      Logger.log(`업로드 완료: ${repoPath} (${filename})`);
+        putGithubFileBase64_(token, repoPath, base64Content, commitMsg, existingSha);
+        uploadedCount += 1;
+        Logger.log(`업로드 완료: ${repoPath} (${filename})`);
+      }
+
+      const coverData = extractCoverImage_(htmlText);
+      if (coverData) {
+        coverPath = `${CONFIG.COVERS_DIR}/${id}.${coverData.ext}`;
+        const existingCoverSha = treeMap[coverPath] || null;
+        if (isForce || needsUpload || !existingCoverSha) {
+          putGithubFileBase64_(
+            token,
+            coverPath,
+            coverData.base64,
+            `feat: upload cover art for issue ${id}`,
+            existingCoverSha
+          );
+          uploadedCount += 1;
+          Logger.log(`커버 이미지 업로드 완료: ${coverPath}`);
+        }
+      } else {
+        coverPath = null;
+      }
     } else {
       htmlMeta = {
         title: prevRecord.title,
         shortTitle: prevRecord.shortTitle,
         deck: prevRecord.deck,
+        pullQuote: prevRecord.pullQuote || '',
+        sections: prevRecord.sections || [],
         conventionalWisdom: prevRecord.conventionalWisdom,
         twistIdea: prevRecord.twistIdea,
         readingMinutes: prevRecord.readingMinutes,
@@ -145,12 +182,15 @@ function syncMagazines(forceAll) {
       date: (dbRow && dbRow.date) || parsedName.date,
       filename: filename,
       path: repoPath,
+      cover: coverPath,
       driveFileId: driveFileId,
       driveModifiedTime: driveModifiedTime,
       sizeBytes: fileSize,
       title: htmlMeta.title || (dbRow && dbRow.twistIdea) || parsedName.shortTitle,
       shortTitle: parsedName.shortTitle || htmlMeta.shortTitle,
       deck: htmlMeta.deck || '',
+      pullQuote: htmlMeta.pullQuote || '',
+      sections: htmlMeta.sections || [],
       fieldRaw: fieldRaw,
       fields: fields,
       conventionalWisdom: (dbRow && dbRow.conventionalWisdom) || htmlMeta.conventionalWisdom || '',
@@ -416,8 +456,19 @@ function extractHtmlMetadata_(htmlText, filename) {
   const h1Match = lightweight.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
   const titleMatch = lightweight.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const deckMatch = lightweight.match(/<p[^>]*class=["'][^"']*\bdeck\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i);
+  const pullQuoteMatch = lightweight.match(/<blockquote[^>]*class=["'][^"']*\bpull-quote\b[^"']*["'][^>]*>([\s\S]*?)<\/blockquote>/i);
   const oldColMatch = lightweight.match(/class=["'][^"']*\bcontrast-col\b[^"']*\bold\b[^"']*["'][^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/i);
   const newColMatch = lightweight.match(/class=["'][^"']*\bcontrast-col\b[^"']*\bnew\b[^"']*["'][^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/i);
+
+  const sections = [];
+  const h2Regex = /<h2[^>]*>([\s\S]*?)<\/h2>/gi;
+  let h2Match;
+  while ((h2Match = h2Regex.exec(lightweight)) !== null && sections.length < 4) {
+    const headingText = stripTags_(h2Match[1]);
+    if (headingText && !/^(참고\s*출처|출처|sources?)$/i.test(headingText)) {
+      sections.push(headingText);
+    }
+  }
 
   const rawTitle = stripTags_(h1Match ? h1Match[1] : (titleMatch ? titleMatch[1] : ''));
   const parsedName = parseFilename_(filename, new Date());
@@ -435,11 +486,55 @@ function extractHtmlMetadata_(htmlText, filename) {
     title: rawTitle || parsedName.shortTitle,
     shortTitle: parsedName.shortTitle,
     deck: stripTags_(deckMatch ? deckMatch[1] : ''),
+    pullQuote: stripTags_(pullQuoteMatch ? pullQuoteMatch[1] : ''),
+    sections: sections,
     conventionalWisdom: stripTags_(oldColMatch ? oldColMatch[1] : ''),
     twistIdea: stripTags_(newColMatch ? newColMatch[1] : ''),
     readingMinutes: readingMinutes,
     palette: palette
   };
+}
+
+/**
+ * 대용량 HTML 문자열에서 정규식 역추적 없이 indexOf로 hero-figure의 대표 이미지를 추출합니다.
+ */
+function extractCoverImage_(htmlText) {
+  if (!htmlText) return null;
+  let startIdx = htmlText.indexOf('hero-figure');
+  if (startIdx < 0) startIdx = 0;
+
+  let dataIdx = htmlText.indexOf('data:image/', startIdx);
+  if (dataIdx < 0 && startIdx > 0) {
+    dataIdx = htmlText.indexOf('data:image/');
+  }
+  if (dataIdx < 0) return null;
+
+  const base64Marker = ';base64,';
+  const markerIdx = htmlText.indexOf(base64Marker, dataIdx);
+  if (markerIdx < 0 || markerIdx - dataIdx > 60) return null;
+
+  const mimeSub = htmlText.slice(dataIdx + 'data:image/'.length, markerIdx).toLowerCase();
+  let ext = null;
+  if (mimeSub === 'jpeg' || mimeSub === 'jpg') ext = 'jpg';
+  else if (mimeSub === 'png') ext = 'png';
+  else if (mimeSub === 'webp') ext = 'webp';
+  else return null;
+
+  const payloadStart = markerIdx + base64Marker.length;
+  const quoteDouble = htmlText.indexOf('"', payloadStart);
+  const quoteSingle = htmlText.indexOf("'", payloadStart);
+  let payloadEnd = -1;
+  if (quoteDouble >= 0 && quoteSingle >= 0) {
+    payloadEnd = Math.min(quoteDouble, quoteSingle);
+  } else {
+    payloadEnd = Math.max(quoteDouble, quoteSingle);
+  }
+  if (payloadEnd < 0 || payloadEnd <= payloadStart) return null;
+
+  const base64Clean = htmlText.slice(payloadStart, payloadEnd).replace(/\s+/g, '');
+  if (!base64Clean || base64Clean.length < 100) return null;
+
+  return { ext: ext, base64: base64Clean };
 }
 
 function extractCssVar_(cssText, varName) {

@@ -5,111 +5,172 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>상식 비틀기 매거진</title>
   <meta name="description" content="매일 아침, 당연한 생각을 뒤집는 1일 1호 에디토리얼 매거진 아카이브">
-  <meta name="theme-color" content="#1B1A1F">
+  <meta name="theme-color" content="#171614">
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <link rel="apple-touch-icon" href="./assets/icon.svg">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
   <!-- =====================================================================
-       PORTAL VIEW: 매거진 메인 & 아카이브 목록
+       PORTAL VIEW: 에디토리얼 매거진 프론트 & 아카이브
        ===================================================================== -->
   <div id="portalView" class="portal-shell">
     <header class="masthead">
-      <div class="masthead-inner">
-        <div class="masthead-brand">
-          <div class="masthead-kicker">
-            <span class="mono-tag">DAILY ARCHIVE</span>
-            <span class="dot-sep" aria-hidden="true">·</span>
-            <span id="issueStats">발행 호수 불러오는 중...</span>
+      <!-- 상단 유틸리티 바 -->
+      <div class="utility-bar">
+        <div class="utility-inner">
+          <div class="utility-left">
+            <span id="todayDateText" class="mono-meta"></span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span class="mono-meta edition-loc">SEOUL DAILY EDITION</span>
           </div>
+
+          <div class="utility-center">
+            <span id="volIssueText" class="mono-meta">VOL. 01 · ARCHIVE</span>
+          </div>
+
+          <div class="utility-right">
+            <button id="searchToggleBtn" type="button" class="utility-btn" aria-expanded="false" aria-controls="searchDrawer">
+              <span>검색</span>
+            </button>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <button id="themeToggleBtn" type="button" class="utility-btn" aria-label="테마 전환">
+              <span id="themeToggleLabel">야간 판</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 중앙 마스트헤드 타이틀 -->
+      <div class="masthead-center">
+        <div class="masthead-frame">
+          <p class="masthead-latin">THE COUNTER-INTUITION DAILY</p>
           <h1 class="masthead-title">
             <a href="./" class="brand-link">상식 비틀기</a>
           </h1>
-          <p class="masthead-sub">매일 아침, 당연한 생각을 뒤집는 1일 1호 에디토리얼 매거진</p>
+          <p class="masthead-tagline">매일 아침, 당연한 생각을 뒤집는 1일 1호 에디토리얼 매거진</p>
         </div>
+      </div>
 
-        <div class="masthead-actions">
-          <span id="lastUpdatedBadge" class="updated-badge" hidden></span>
-          <button id="themeToggleBtn" type="button" class="icon-pill-btn" aria-label="테마 전환" title="포털 다크/라이트 모드 전환">
-            <span class="theme-icon" aria-hidden="true">◐</span>
-            <span id="themeToggleLabel">다크 모드</span>
-          </button>
+      <!-- 섹션 / 분야 네비게이션 스트립 -->
+      <nav class="dept-nav" aria-label="매거진 분류 탐색">
+        <div class="dept-nav-inner">
+          <div class="status-tabs" role="tablist" aria-label="읽기 상태 필터">
+            <button type="button" class="dept-tab is-active" data-filter="all" role="tab" aria-selected="true">전체 호</button>
+            <button type="button" class="dept-tab" data-filter="unread" role="tab" aria-selected="false">안 읽은 호</button>
+            <button type="button" class="dept-tab" data-filter="bookmarked" role="tab" aria-selected="false">북마크</button>
+          </div>
+          <span class="dept-divider" aria-hidden="true">|</span>
+          <div id="categoryChips" class="dept-chips" aria-label="분야 필터"></div>
+        </div>
+      </nav>
+
+      <!-- 펼침형 에디토리얼 검색 바 -->
+      <div id="searchDrawer" class="search-drawer" hidden>
+        <div class="search-drawer-inner">
+          <label class="search-field" aria-label="매거진 검색">
+            <span class="search-prefix">SEARCH</span>
+            <input id="searchInput" type="search" placeholder="제목, 기존 상식, 비틀기 아이디어, 분야 키워드 입력..." autocomplete="off">
+          </label>
+          <div class="search-drawer-actions">
+            <span id="searchCountMeta" class="mono-meta" hidden></span>
+            <button id="clearSearchBtn" type="button" class="utility-btn" hidden>지우기</button>
+            <button id="closeSearchBtn" type="button" class="utility-btn" aria-label="검색 닫기">닫기 ×</button>
+          </div>
         </div>
       </div>
     </header>
 
     <main class="portal-main">
-      <!-- 검색 및 필터 바 -->
-      <section class="controls-bar" aria-label="매거진 검색 및 필터">
-        <div class="controls-top">
-          <div class="search-box">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M20 20L16.65 16.65"></path>
-            </svg>
-            <input id="searchInput" type="search" placeholder="제목, 기존 상식, 비틀기 키워드로 검색..." autocomplete="off">
-            <button id="clearSearchBtn" type="button" class="clear-search-btn" hidden aria-label="검색어 지우기">×</button>
+      <!-- 커버스토리 스프레드 (최신 호) -->
+      <section id="heroSection" class="cover-spread-wrap" hidden aria-label="최신 커버스토리"></section>
+    </main>
+
+    <!-- 풀블리드 풀쿼트 인터루드 (컨테이너 밖 배치로 가로 스크롤 방지) -->
+    <section id="quoteBand" class="quote-band" hidden aria-label="이번 호의 문장"></section>
+
+    <main class="portal-main portal-main-lower">
+      <!-- 지난 호 아카이브 / 검색 결과 -->
+      <section id="archiveSection" class="archive-section" hidden aria-label="매거진 아카이브">
+        <div class="archive-header">
+          <div class="archive-title-group">
+            <span id="archiveKicker" class="section-kicker">BACK ISSUES</span>
+            <div class="archive-heading-row">
+              <h2 id="archiveHeading" class="section-heading">지난 호 아카이브</h2>
+              <span id="archiveCount" class="mono-meta archive-count"></span>
+            </div>
           </div>
 
-          <div class="status-tabs" role="tablist" aria-label="읽기 상태 필터">
-            <button type="button" class="status-tab is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
-            <button type="button" class="status-tab" data-filter="unread" role="tab" aria-selected="false">안 읽은 호</button>
-            <button type="button" class="status-tab" data-filter="bookmarked" role="tab" aria-selected="false">북마크</button>
+          <div class="view-switcher" role="group" aria-label="아카이브 보기 전환">
+            <button type="button" class="view-btn is-active" data-view="magazine">매거진 뷰</button>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <button type="button" class="view-btn" data-view="index">목차 리스트</button>
           </div>
         </div>
 
-        <div id="categoryChips" class="category-chips" aria-label="분야 필터"></div>
-      </section>
-
-      <!-- 최신 호 히어로 커버 -->
-      <section id="heroSection" class="hero-section" hidden aria-label="최신 호 매거진"></section>
-
-      <!-- 아카이브 그리드 헤더 -->
-      <section id="archiveSection" class="archive-section" hidden aria-label="전체 매거진 아카이브">
-        <div class="section-bar">
-          <h2 id="archiveHeading" class="section-heading">전체 호수 아카이브</h2>
-          <span id="archiveCount" class="archive-count"></span>
-        </div>
         <div id="archiveGrid" class="archive-grid"></div>
       </section>
 
       <!-- 필터 결과 없음 -->
-      <section id="noResultsState" class="state-card" hidden>
-        <p class="state-kicker">NO MATCH</p>
-        <h3>조건에 맞는 매거진이 없습니다.</h3>
-        <p>검색어를 지우거나 필터를 ‘전체’로 되돌려 보세요.</p>
-        <button id="resetFiltersBtn" type="button" class="primary-btn">전체 호 보기</button>
+      <section id="noResultsState" class="editorial-state" hidden>
+        <p class="section-kicker">NO MATCHING ISSUES</p>
+        <h3>조건에 맞는 호수가 없습니다</h3>
+        <p>검색어를 지우거나 ‘전체 호’ 탭으로 돌아가 보세요.</p>
+        <button id="resetFiltersBtn" type="button" class="editorial-cta-btn">전체 호 보기</button>
       </section>
 
       <!-- 초기 빈 상태 (동기화 전) -->
-      <section id="emptyState" class="state-card empty-guide" hidden>
-        <p class="state-kicker">READY TO SYNC</p>
+      <section id="emptyState" class="editorial-state empty-guide" hidden>
+        <p class="section-kicker">FIRST EDITION SETUP</p>
         <h2>아직 발행된 호수가 연결되지 않았습니다</h2>
         <p class="empty-desc">
-          구글 드라이브의 <strong>상식 비틀기 매거진</strong> 폴더를 이 사이트와 연결하면
-          기존에 발행된 <code>001</code>호부터 최신 호까지 자동으로 채워지고, 매일 아침 새 호수가 누적됩니다.
+          구글 드라이브의 <strong>상식 비틀기 매거진</strong> 폴더를 연결하면 기존에 발행된 <code>001</code>호부터 최신 호까지
+          커버 일러스트와 함께 자동으로 채워지고, 매일 아침 새 호수가 누적됩니다.
         </p>
         <ol class="setup-steps">
-          <li><strong>Google Apps Script</strong> 새 프로젝트에 저장소의 <code>apps-script/sync.gs</code> 코드를 붙여넣습니다.</li>
-          <li>프로젝트 설정 → 스크립트 속성에 <code>GITHUB_TOKEN</code>을 등록합니다.</li>
-          <li>편집기에서 <code>syncMagazines</code> 함수를 1회 실행하면 기존 호수가 즉시 올라옵니다.</li>
-          <li><code>setupDailyTriggers</code>를 1회 실행하면 매일 오전 8시 15분 자동 동기화가 시작됩니다.</li>
+          <li><strong>Google Apps Script</strong> 프로젝트에 <code>apps-script/sync.gs</code> 코드를 붙여넣고 저장합니다.</li>
+          <li><strong>프로젝트 설정 → 스크립트 속성</strong>에 <code>GITHUB_TOKEN</code>을 등록합니다.</li>
+          <li>편집기에서 <code>testConnection</code> → <code>syncMagazines</code> 순서로 실행합니다.</li>
+          <li><code>setupDailyTriggers</code>를 1회 실행하면 매일 오전 8시 15분 / 9시 자동 동기화됩니다.</li>
         </ol>
       </section>
     </main>
 
-    <footer class="portal-footer">
-      <p>상식 비틀기 매거진 · Google Drive → GitHub Pages 자동 발행</p>
+    <!-- 인쇄 매거진 스타일 콜로폰 푸터 -->
+    <footer class="colophon-footer">
+      <div class="colophon-inner">
+        <div class="colophon-brand">
+          <span class="colophon-mark">상식 비틀기</span>
+          <p class="colophon-desc">매일 아침 7–8시, 익숙한 통념을 다른 각도에서 다시 묻는 1일 1호 디지털 매거진 아카이브.</p>
+        </div>
+        <div class="colophon-meta">
+          <div class="colophon-row">
+            <span class="colophon-label">발행 호수</span>
+            <span id="colophonIssueCount" class="mono-meta">0호</span>
+          </div>
+          <div class="colophon-row">
+            <span class="colophon-label">최근 동기화</span>
+            <span id="colophonUpdated" class="mono-meta">-</span>
+          </div>
+          <div class="colophon-row">
+            <span class="colophon-label">자동 발행</span>
+            <span class="mono-meta">매일 08:15 · 09:00 KST</span>
+          </div>
+          <div class="colophon-row">
+            <span class="colophon-label">바로가기</span>
+            <button id="colophonLatestBtn" type="button" class="colophon-link-btn" hidden>최신 호 읽기 →</button>
+          </div>
+        </div>
+      </div>
     </footer>
   </div>
 
   <!-- =====================================================================
-       READER VIEW: 단일 호수 읽기 화면 (PC/모바일 가독성 컨트롤 포함)
+       READER VIEW: 에디토리얼 단일 호수 리더
        ===================================================================== -->
   <div id="readerView" class="reader-shell" hidden>
     <div id="readProgress" class="read-progress" aria-hidden="true"></div>
@@ -156,15 +217,15 @@
     <div id="readerStage" class="reader-stage">
       <div id="readerLoading" class="reader-loading" hidden>
         <div class="spinner" aria-hidden="true"></div>
-        <p>매거진을 불러오는 중입니다...</p>
+        <p>매거진을 펼치는 중입니다...</p>
       </div>
 
       <div id="readerError" class="reader-error" hidden>
-        <div class="state-card">
-          <p class="state-kicker">UNAVAILABLE</p>
+        <div class="editorial-state">
+          <p class="section-kicker">UNAVAILABLE</p>
           <h3>이 호수의 HTML 파일을 불러올 수 없습니다</h3>
           <p id="readerErrorDetail">파일이 아직 동기화되지 않았거나 일시적인 네트워크 오류가 발생했습니다.</p>
-          <button id="errorBackBtn" type="button" class="primary-btn">아카이브 목록으로</button>
+          <button id="errorBackBtn" type="button" class="editorial-cta-btn">아카이브 목록으로</button>
         </div>
       </div>
 
