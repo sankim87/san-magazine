@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-03T15:15:38+09:00",
+  "updatedAt": "2026-12-04T08:18:11+09:00",
   "issues": [
+    {
+      "id": "005",
+      "number": "005",
+      "date": "2026-12-04",
+      "filename": "005_2026-12-04_생산적-실패-매거진.html",
+      "path": "issues/005.html",
+      "cover": "issues/covers/005.jpg",
+      "driveFileId": "1we8AbQqRSrpujEYy-eRPOy5L5JUwCqhm",
+      "driveModifiedTime": "2026-12-03T22:33:29.923Z",
+      "sizeBytes": 297558,
+      "title": "배우기 전에 먼저 틀려라: 정답을 붙잡는 뇌의 벨크로, ‘생산적 실패’",
+      "shortTitle": "생산적 실패",
+      "deck": "개념과 공식부터 친절하게 배운 뒤 문제를 풀어야 효율적이라는 교육의 대원칙은 뇌의 장기 기억 메커니즘과 정반대로 작동합니다. 아무것도 모를 때 먼저 부딪혀 틀리는 과정이 어떻게 깊은 통찰의 뿌리를 파는지 살핍니다.",
+      "pullQuote": "“실패는 학습이 끝난 뒤의 성적표가 아니라, 정답이 달라붙을 자리를 미리 파두는 가장 정교한 준비 운동이다.”",
+      "sections": [
+        "왜 친절한 강의를 들을 땐 고개를 끄덕이고 돌아서면 잊어버릴까",
+        "다섯 가지 렌즈로 비틀어 본 ‘오답의 가치’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "학습과학 · 인지심리학 · 인식론",
+      "fields": [
+        "학습과학",
+        "인지심리학",
+        "인식론"
+      ],
+      "conventionalWisdom": "이론과 정답 공식을 먼저 정확히 배운 뒤에 문제를 풀어야 시행착오 없이 빠르고 깊게 배운다.",
+      "twistIdea": "배우기 전에 먼저 틀려라: 공식을 배우기 전 맨손으로 먼저 부딪혀 틀리는 '생산적 실패(Productive Failure)'가 나중에 들어올 정답을 붙잡는 뇌의 벨크로를 만든다.",
+      "freshPoint": "수백 년 된 '선(先)개념 학습 → 후(後)문제 풀이' 순서를 역전시키고, 초반의 오답과 헤맴을 시간 낭비가 아닌 '정답이 걸릴 인지적 갈고리를 세우는 필수 공정'으로 재정의함.",
+      "sources": "- 마누 카푸르(2008, 2014), 생산적 실패(Productive Failure in Learning Math) (https://pubmed.ncbi.nlm.nih.gov/24628487/ / https://boldscience.org/wp-content/uploads/2025/04/Productive-Failure.pdf)\n- 로버트 & 엘리자베스 비요크(1994), 바람직한 어려움(Desirable Difficulties) (https://www.researchgate.net/publication/347931447_Desirable_Difficulties_in_Theory_and_Practice)\n- 코넬, 헤이즈 & 비요크(2009), 실패한 인출 시도의 후속 학습 촉진 효과 (https://pubmed.ncbi.nlm.nih.gov/19586265/)",
+      "differentiation": "교실 수업 설계를 넘어 성인의 독학·업무 온보딩을 위한 '15분 백지 가설 발명' 프로토콜로 번역하고, 1초 만에 정답을 주는 AI 시대에 뇌의 벨크로를 지키는 '선(先)가설 후(後)프롬프트' 전략으로 확장함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#EEF2F6",
+        "ink": "#0F172A",
+        "ink2": "#1E293B",
+        "mute": "#475569",
+        "accent": "#C2410C",
+        "accent2": "#1E3A8A",
+        "bandBg": "#0D1B2A",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "004",
       "number": "004",
