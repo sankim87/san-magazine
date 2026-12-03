@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'san-magazine-v1';
+const CACHE_NAME = 'san-magazine-v2';
 const CORE_SHELL = [
   './',
   './index.html',

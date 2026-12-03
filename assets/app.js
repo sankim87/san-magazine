@@ -7,7 +7,8 @@
   const VALID_VIEWS = ['magazine', 'index'];
 
   const DEFAULT_PREFS = {
-    fontScale: 1,
+    fontScaleDesktop: 1,
+    fontScaleMobile: 1,
     pcWidth: 'standard',
     enhanced: true,
     portalTheme: 'light',
@@ -36,10 +37,15 @@
     readerView: document.getElementById('readerView'),
     todayDateText: document.getElementById('todayDateText'),
     volIssueText: document.getElementById('volIssueText'),
+    mobileVolBadge: document.getElementById('mobileVolBadge'),
     installAppBtn: document.getElementById('installAppBtn'),
+    mobileInstallAppBtn: document.getElementById('mobileInstallAppBtn'),
     searchToggleBtn: document.getElementById('searchToggleBtn'),
+    mobileSearchToggleBtn: document.getElementById('mobileSearchToggleBtn'),
     themeToggleBtn: document.getElementById('themeToggleBtn'),
     themeToggleLabel: document.getElementById('themeToggleLabel'),
+    mobileThemeToggleBtn: document.getElementById('mobileThemeToggleBtn'),
+    mobileThemeIcon: document.getElementById('mobileThemeIcon'),
     installModal: document.getElementById('installModal'),
     installBackdrop: document.getElementById('installBackdrop'),
     closeInstallModalBtn: document.getElementById('closeInstallModalBtn'),
@@ -77,6 +83,15 @@
     originalToggleBtn: document.getElementById('originalToggleBtn'),
     readerBookmarkBtn: document.getElementById('readerBookmarkBtn'),
     shareIssueBtn: document.getElementById('shareIssueBtn'),
+    mobileReaderMenuBtn: document.getElementById('mobileReaderMenuBtn'),
+    mobileReaderBookmarkBtn: document.getElementById('mobileReaderBookmarkBtn'),
+    mobileReaderSheet: document.getElementById('mobileReaderSheet'),
+    mobileFontDownBtn: document.getElementById('mobileFontDownBtn'),
+    mobileFontResetBtn: document.getElementById('mobileFontResetBtn'),
+    mobileFontUpBtn: document.getElementById('mobileFontUpBtn'),
+    mobileEnhancedModeBtn: document.getElementById('mobileEnhancedModeBtn'),
+    mobileOriginalModeBtn: document.getElementById('mobileOriginalModeBtn'),
+    mobileShareBtn: document.getElementById('mobileShareBtn'),
     readerStage: document.getElementById('readerStage'),
     readerLoading: document.getElementById('readerLoading'),
     readerError: document.getElementById('readerError'),
@@ -96,8 +111,10 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { ...DEFAULT_PREFS };
       const parsed = JSON.parse(raw);
+      const legacyScale = FONT_STEPS.includes(parsed.fontScale) ? parsed.fontScale : 1;
       return {
-        fontScale: FONT_STEPS.includes(parsed.fontScale) ? parsed.fontScale : 1,
+        fontScaleDesktop: FONT_STEPS.includes(parsed.fontScaleDesktop) ? parsed.fontScaleDesktop : legacyScale,
+        fontScaleMobile: FONT_STEPS.includes(parsed.fontScaleMobile) ? parsed.fontScaleMobile : legacyScale,
         pcWidth: VALID_WIDTHS.includes(parsed.pcWidth) ? parsed.pcWidth : 'standard',
         enhanced: typeof parsed.enhanced === 'boolean' ? parsed.enhanced : true,
         portalTheme: parsed.portalTheme === 'dark' ? 'dark' : 'light',
@@ -107,6 +124,22 @@
       };
     } catch (_err) {
       return { ...DEFAULT_PREFS };
+    }
+  }
+
+  function isMobileViewport() {
+    return Boolean(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+  }
+
+  function getActiveFontScale() {
+    return isMobileViewport() ? state.prefs.fontScaleMobile : state.prefs.fontScaleDesktop;
+  }
+
+  function setActiveFontScale(val) {
+    if (isMobileViewport()) {
+      state.prefs.fontScaleMobile = val;
+    } else {
+      state.prefs.fontScaleDesktop = val;
     }
   }
 
@@ -205,6 +238,9 @@
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     if (dom.themeToggleLabel) {
       dom.themeToggleLabel.textContent = isDark ? '주간 판' : '야간 판';
+    }
+    if (dom.mobileThemeIcon) {
+      dom.mobileThemeIcon.textContent = isDark ? '☀' : '◐';
     }
   }
 
@@ -568,11 +604,13 @@
     if (total > 0) {
       const latest = state.issues[0];
       dom.volIssueText.textContent = `VOL. 01 · NO. ${latest.number || latest.id}`;
+      if (dom.mobileVolBadge) dom.mobileVolBadge.textContent = `NO. ${latest.number || latest.id}`;
       dom.colophonIssueCount.textContent = `총 ${total}호`;
       dom.colophonLatestBtn.hidden = false;
       dom.colophonLatestBtn.dataset.openId = latest.id;
     } else {
       dom.volIssueText.textContent = 'VOL. 01 · ARCHIVE';
+      if (dom.mobileVolBadge) dom.mobileVolBadge.textContent = 'ARCHIVE';
       dom.colophonIssueCount.textContent = '0호';
       dom.colophonLatestBtn.hidden = true;
     }
@@ -658,12 +696,18 @@
   }
 
   function updateReaderControls() {
-    const pct = Math.round(state.prefs.fontScale * 100);
+    const activeScale = getActiveFontScale();
+    const pct = Math.round(activeScale * 100);
     dom.fontResetBtn.textContent = `${pct}%`;
+    if (dom.mobileFontResetBtn) dom.mobileFontResetBtn.textContent = `${pct}%`;
 
-    const currentIdx = FONT_STEPS.indexOf(state.prefs.fontScale);
-    dom.fontDownBtn.disabled = currentIdx <= 0;
-    dom.fontUpBtn.disabled = currentIdx >= FONT_STEPS.length - 1;
+    const currentIdx = FONT_STEPS.indexOf(activeScale);
+    const atMin = currentIdx <= 0;
+    const atMax = currentIdx >= FONT_STEPS.length - 1;
+    dom.fontDownBtn.disabled = atMin;
+    dom.fontUpBtn.disabled = atMax;
+    if (dom.mobileFontDownBtn) dom.mobileFontDownBtn.disabled = atMin;
+    if (dom.mobileFontUpBtn) dom.mobileFontUpBtn.disabled = atMax;
 
     for (const btn of dom.widthBtns) {
       btn.classList.toggle('is-active', btn.dataset.width === state.prefs.pcWidth);
@@ -674,10 +718,19 @@
     dom.originalToggleBtn.classList.toggle('is-active', isOriginal);
     dom.originalToggleBtn.textContent = isOriginal ? '보정 켜기' : '원본';
 
+    if (dom.mobileEnhancedModeBtn && dom.mobileOriginalModeBtn) {
+      dom.mobileEnhancedModeBtn.classList.toggle('is-active', state.prefs.enhanced);
+      dom.mobileOriginalModeBtn.classList.toggle('is-active', !state.prefs.enhanced);
+    }
+
     if (state.currentIssueId) {
       const saved = isBookmarked(state.currentIssueId);
       dom.readerBookmarkBtn.setAttribute('aria-pressed', String(saved));
       dom.readerBookmarkBtn.textContent = saved ? '★' : '☆';
+      if (dom.mobileReaderBookmarkBtn) {
+        dom.mobileReaderBookmarkBtn.setAttribute('aria-pressed', String(saved));
+        dom.mobileReaderBookmarkBtn.textContent = saved ? '★' : '☆';
+      }
     }
   }
 
@@ -689,7 +742,7 @@
     if (state.prefs.enhanced) {
       root.classList.add('san-enhanced');
       root.setAttribute('data-san-width', state.prefs.pcWidth);
-      root.style.setProperty('--san-scale', String(state.prefs.fontScale));
+      root.style.setProperty('--san-scale', String(getActiveFontScale()));
     } else {
       root.classList.remove('san-enhanced');
       root.removeAttribute('data-san-width');
@@ -745,6 +798,7 @@
     cleanupFrameObservers();
 
     state.currentIssueId = issue.id;
+    toggleMobileReaderSheet(false);
     dom.portalView.hidden = true;
     dom.readerView.hidden = false;
     dom.readerError.hidden = true;
@@ -846,15 +900,56 @@
   }
 
   function stepFontScale(delta) {
-    const idx = FONT_STEPS.indexOf(state.prefs.fontScale);
+    const activeScale = getActiveFontScale();
+    const idx = FONT_STEPS.indexOf(activeScale);
     const safeIdx = idx === -1 ? 2 : idx;
     const nextIdx = Math.min(FONT_STEPS.length - 1, Math.max(0, safeIdx + delta));
     if (nextIdx === safeIdx) return;
-    state.prefs.fontScale = FONT_STEPS[nextIdx];
+    setActiveFontScale(FONT_STEPS[nextIdx]);
     savePrefs();
     updateReaderControls();
     applyReaderPreferencesToFrame();
     triggerManualHeightSync();
+  }
+
+  function resetActiveFontScale() {
+    setActiveFontScale(1);
+    savePrefs();
+    updateReaderControls();
+    applyReaderPreferencesToFrame();
+    triggerManualHeightSync();
+  }
+
+  function setEnhancedMode(nextEnhanced) {
+    state.prefs.enhanced = Boolean(nextEnhanced);
+    savePrefs();
+    updateReaderControls();
+    applyReaderPreferencesToFrame();
+    triggerManualHeightSync();
+    showToast(state.prefs.enhanced ? 'PC·모바일 가독성 보정을 켰습니다.' : '원본 HTML 스타일로 표시합니다.');
+  }
+
+  function toggleMobileReaderSheet(forceOpen) {
+    if (!dom.mobileReaderSheet || !dom.mobileReaderMenuBtn) return;
+    const isCurrentlyOpen = !dom.mobileReaderSheet.hidden;
+    const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !isCurrentlyOpen;
+    dom.mobileReaderSheet.hidden = !nextOpen;
+    dom.mobileReaderMenuBtn.setAttribute('aria-expanded', String(nextOpen));
+    dom.mobileReaderMenuBtn.classList.toggle('is-active', nextOpen);
+  }
+
+  async function copyCurrentIssueUrl() {
+    const shareUrl = window.location.href;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('이 호수의 링크를 복사했습니다.');
+        return;
+      }
+    } catch (_err) {
+      // Fallback below
+    }
+    showToast(shareUrl);
   }
 
   function triggerManualHeightSync() {
@@ -877,8 +972,9 @@
   }
 
   function updateInstallButtonVisibility() {
-    if (!dom.installAppBtn) return;
-    dom.installAppBtn.hidden = isStandaloneApp();
+    const hideInstall = isStandaloneApp();
+    if (dom.installAppBtn) dom.installAppBtn.hidden = hideInstall;
+    if (dom.mobileInstallAppBtn) dom.mobileInstallAppBtn.hidden = hideInstall;
   }
 
   function buildInstallGuideHtml() {
@@ -969,6 +1065,9 @@
     state.searchOpen = nextOpen;
     dom.searchDrawer.hidden = !nextOpen;
     dom.searchToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+    if (dom.mobileSearchToggleBtn) {
+      dom.mobileSearchToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+    }
     if (nextOpen) {
       dom.searchInput.focus();
     }
@@ -977,6 +1076,9 @@
   function bindEvents() {
     if (dom.installAppBtn) {
       dom.installAppBtn.addEventListener('click', handleInstallButtonClick);
+    }
+    if (dom.mobileInstallAppBtn) {
+      dom.mobileInstallAppBtn.addEventListener('click', handleInstallButtonClick);
     }
     if (dom.installBackdrop) {
       dom.installBackdrop.addEventListener('click', closeInstallModal);
@@ -1016,15 +1118,24 @@
       showToast('홈 화면에 앱이 설치되었습니다.');
     });
 
-    dom.themeToggleBtn.addEventListener('click', () => {
+    const handleThemeToggle = () => {
       state.prefs.portalTheme = state.prefs.portalTheme === 'dark' ? 'light' : 'dark';
       savePrefs();
       applyPortalTheme();
-    });
+    };
+    dom.themeToggleBtn.addEventListener('click', handleThemeToggle);
+    if (dom.mobileThemeToggleBtn) {
+      dom.mobileThemeToggleBtn.addEventListener('click', handleThemeToggle);
+    }
 
     dom.searchToggleBtn.addEventListener('click', () => {
       toggleSearchDrawer();
     });
+    if (dom.mobileSearchToggleBtn) {
+      dom.mobileSearchToggleBtn.addEventListener('click', () => {
+        toggleSearchDrawer();
+      });
+    }
 
     dom.closeSearchBtn.addEventListener('click', () => {
       if (state.searchQuery) {
@@ -1116,13 +1227,11 @@
 
     dom.fontDownBtn.addEventListener('click', () => stepFontScale(-1));
     dom.fontUpBtn.addEventListener('click', () => stepFontScale(1));
-    dom.fontResetBtn.addEventListener('click', () => {
-      state.prefs.fontScale = 1;
-      savePrefs();
-      updateReaderControls();
-      applyReaderPreferencesToFrame();
-      triggerManualHeightSync();
-    });
+    dom.fontResetBtn.addEventListener('click', resetActiveFontScale);
+
+    if (dom.mobileFontDownBtn) dom.mobileFontDownBtn.addEventListener('click', () => stepFontScale(-1));
+    if (dom.mobileFontUpBtn) dom.mobileFontUpBtn.addEventListener('click', () => stepFontScale(1));
+    if (dom.mobileFontResetBtn) dom.mobileFontResetBtn.addEventListener('click', resetActiveFontScale);
 
     for (const btn of dom.widthBtns) {
       btn.addEventListener('click', () => {
@@ -1136,32 +1245,59 @@
       });
     }
 
-    dom.originalToggleBtn.addEventListener('click', () => {
-      state.prefs.enhanced = !state.prefs.enhanced;
-      savePrefs();
-      updateReaderControls();
-      applyReaderPreferencesToFrame();
-      triggerManualHeightSync();
-      showToast(state.prefs.enhanced ? 'PC·모바일 가독성 보정을 켰습니다.' : '원본 HTML 스타일로 표시합니다.');
-    });
+    dom.originalToggleBtn.addEventListener('click', () => setEnhancedMode(!state.prefs.enhanced));
+    if (dom.mobileEnhancedModeBtn) {
+      dom.mobileEnhancedModeBtn.addEventListener('click', () => setEnhancedMode(true));
+    }
+    if (dom.mobileOriginalModeBtn) {
+      dom.mobileOriginalModeBtn.addEventListener('click', () => setEnhancedMode(false));
+    }
 
     dom.readerBookmarkBtn.addEventListener('click', () => {
       if (state.currentIssueId) toggleBookmark(state.currentIssueId);
     });
+    if (dom.mobileReaderBookmarkBtn) {
+      dom.mobileReaderBookmarkBtn.addEventListener('click', () => {
+        if (state.currentIssueId) toggleBookmark(state.currentIssueId);
+      });
+    }
 
-    dom.shareIssueBtn.addEventListener('click', async () => {
-      const shareUrl = window.location.href;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(shareUrl);
-          showToast('이 호수의 링크를 복사했습니다.');
-          return;
-        }
-      } catch (_err) {
-        // Fallback below
-      }
-      showToast(shareUrl);
+    if (dom.mobileReaderMenuBtn) {
+      dom.mobileReaderMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileReaderSheet();
+      });
+    }
+
+    dom.shareIssueBtn.addEventListener('click', copyCurrentIssueUrl);
+    if (dom.mobileShareBtn) {
+      dom.mobileShareBtn.addEventListener('click', () => {
+        copyCurrentIssueUrl();
+        toggleMobileReaderSheet(false);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!dom.mobileReaderSheet || dom.mobileReaderSheet.hidden) return;
+      if (dom.mobileReaderSheet.contains(e.target)) return;
+      if (dom.mobileReaderMenuBtn && dom.mobileReaderMenuBtn.contains(e.target)) return;
+      toggleMobileReaderSheet(false);
     });
+
+    if (window.matchMedia) {
+      const mobileMq = window.matchMedia('(max-width: 767px)');
+      const onViewportBreak = () => {
+        if (!mobileMq.matches) toggleMobileReaderSheet(false);
+        if (!dom.readerView.hidden) {
+          updateReaderControls();
+          applyReaderPreferencesToFrame();
+          triggerManualHeightSync();
+        }
+      };
+      if (mobileMq.addEventListener) {
+        mobileMq.addEventListener('change', onViewportBreak);
+      }
+    }
 
     dom.prevIssueBtn.addEventListener('click', () => {
       const targetId = dom.prevIssueBtn.dataset.targetId;
@@ -1216,6 +1352,10 @@
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
       if (e.key === 'Escape') {
+        if (dom.mobileReaderSheet && !dom.mobileReaderSheet.hidden) {
+          toggleMobileReaderSheet(false);
+          return;
+        }
         navigateToPortal(false);
       } else if (e.key === 'ArrowLeft' && !dom.prevIssueBtn.disabled) {
         navigateToIssue(dom.prevIssueBtn.dataset.targetId, false);

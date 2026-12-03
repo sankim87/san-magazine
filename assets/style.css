@@ -235,7 +235,14 @@ button {
   scrollbar-width: none;
 }
 
-@media (min-width: 761px) {
+@media (min-width: 768px) {
+  .mobile-top-bar,
+  .mobile-tagline-strip,
+  .mobile-reader-actions,
+  .mobile-reader-sheet {
+    display: none !important;
+  }
+
   .dept-nav-inner {
     flex-wrap: wrap;
     overflow-x: visible;
@@ -1500,30 +1507,153 @@ html[data-theme="dark"] .reader-bar {
   }
 }
 
-@media (max-width: 760px) {
-  .utility-inner {
-    padding: 9px 16px;
-    grid-template-columns: 1fr auto;
+/* ==========================================================================
+   MOBILE EDITION (<= 767px): 앱형 헤더 · 터치 필 · 여유로운 모바일 카드 & Aa 시트
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* PC 전용 헤더·유틸리티 숨기고 모바일 앱형 헤더 표시 */
+  .utility-bar,
+  .masthead-center {
+    display: none !important;
+  }
+
+  .mobile-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 56px;
+    padding: 8px 16px;
+    background: rgba(247, 245, 240, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hair);
+  }
+
+  html[data-theme="dark"] .mobile-top-bar {
+    background: rgba(18, 17, 16, 0.96);
+  }
+
+  .mobile-top-left {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .mobile-brand {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .mobile-vol-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .mobile-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mobile-install-btn {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .mobile-icon-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid var(--hair);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.96rem;
+    padding: 0;
+  }
+
+  .mobile-tagline-strip {
+    margin: 0;
+    padding: 12px 16px;
+    font-family: var(--font-batang);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--hair);
+    background: var(--surface);
+  }
+
+  /* 모바일 터치 스크롤 알약(Pill) 필터 바 */
+  .dept-nav {
+    border-bottom: 1px solid var(--hair);
+    background: var(--bg);
+  }
+
+  .dept-nav-inner {
+    padding: 10px 16px;
     gap: 8px;
   }
 
-  .utility-right {
-    gap: 6px;
+  .status-tabs,
+  .dept-chips {
+    gap: 8px;
   }
 
-  .utility-install-btn {
-    padding: 4px 8px;
-    font-size: 0.74rem;
-  }
-
-  .utility-center,
-  .edition-loc,
-  .meta-dot {
+  .dept-divider {
     display: none;
   }
 
-  .masthead-center,
-  .dept-nav-inner,
+  .dept-tab,
+  .dept-chip {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--hair);
+    background: var(--surface-alt);
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .dept-tab.is-active,
+  .dept-chip.is-active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    font-weight: 600;
+  }
+
+  .dept-tab.is-active::after,
+  .dept-chip.is-active::after {
+    display: none;
+  }
+
   .search-drawer-inner,
   .portal-main,
   .colophon-inner {
@@ -1531,13 +1661,210 @@ html[data-theme="dark"] .reader-bar {
     padding-right: 16px;
   }
 
-  .masthead-frame {
-    padding: 24px 8px 22px;
+  /* 모바일 커버스토리 카드 */
+  .cover-spread-wrap {
+    padding: 20px 0 32px;
   }
 
-  .editorial-contrast,
+  .cover-spread {
+    gap: 20px;
+  }
+
+  .cover-mat {
+    padding: 0;
+    border-radius: 12px;
+  }
+
+  .cover-headline {
+    font-size: 1.48rem;
+    line-height: 1.36;
+  }
+
+  .cover-deck {
+    font-size: 1.02rem;
+    line-height: 1.74;
+    color: var(--ink);
+  }
+
+  .editorial-contrast {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    border: none;
+    padding: 4px 0;
+  }
+
+  .contrast-entry {
+    border: 1px solid var(--hair);
+    border-left: 3px solid var(--hair-strong);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: var(--surface);
+  }
+
+  .contrast-entry.is-twist {
+    border-left-color: var(--issue-accent, var(--accent));
+  }
+
+  .contrast-entry p {
+    font-size: 0.96rem;
+    line-height: 1.66;
+  }
+
+  .cover-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .cover-cta-group {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 10px;
+  }
+
+  .editorial-ghost-btn {
+    height: 50px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 12px;
+  }
+
+  .editorial-cta-btn {
+    height: 50px;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 0.98rem;
+  }
+
+  /* 모바일 풀쿼트 밴드 */
+  .quote-band {
+    padding: 40px 20px;
+  }
+
+  .quote-text {
+    font-size: 1.18rem;
+    line-height: 1.68;
+  }
+
+  /* 모바일 아카이브 피드 카드 */
+  .archive-section {
+    padding-top: 32px;
+  }
+
+  .archive-grid {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .mag-entry {
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    overflow: hidden;
+    padding-bottom: 0;
+    gap: 0;
+  }
+
+  .mag-entry-plate {
+    border: none;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .mag-entry-meta {
+    padding: 16px 18px 0;
+  }
+
+  .mag-entry-field {
+    padding: 8px 18px 0;
+    font-size: 0.84rem;
+  }
+
+  .mag-entry-title {
+    padding: 8px 18px 0;
+    font-size: 1.2rem;
+    line-height: 1.42;
+  }
+
+  .mag-entry-deck {
+    padding: 10px 18px 0;
+    font-size: 0.97rem;
+    line-height: 1.68;
+    -webkit-line-clamp: 4;
+  }
+
+  .mag-entry-foot {
+    padding: 12px 18px 16px;
+    margin-top: 8px;
+  }
+
+  .bookmark-inline-btn {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  /* 모바일 목차 리스트 스택 */
+  .index-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "folio bm"
+      "main main"
+      "meta meta";
+    gap: 6px 12px;
+    padding: 16px 14px;
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .index-no {
+    grid-area: folio;
+  }
+
+  .index-date {
+    display: none;
+  }
+
+  .index-main {
+    grid-area: main;
+  }
+
+  .index-title {
+    font-size: 1.08rem;
+    line-height: 1.42;
+  }
+
+  .index-sub {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: 0.92rem;
+    line-height: 1.56;
+  }
+
+  .index-field {
+    grid-area: meta;
+    display: block;
+    font-size: 0.82rem;
+  }
+
+  .index-time {
+    display: none;
+  }
+
+  .index-row .bookmark-inline-btn {
+    grid-area: bm;
+  }
+
+  /* 모바일 콜로폰 푸터 */
   .colophon-inner {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .colophon-meta {
@@ -1547,22 +1874,132 @@ html[data-theme="dark"] .reader-bar {
     padding-top: 18px;
   }
 
-  .width-controls {
-    display: none;
+  /* 모바일 리더 4요소 상단 바 + Aa 드롭다운 시트 */
+  .reader-bar-right {
+    display: none !important;
   }
 
   .reader-bar {
-    padding: 8px 10px;
+    height: 54px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .reader-bar-left {
+    gap: 8px;
+  }
+
+  .bar-back-btn {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    flex-shrink: 0;
+  }
+
+  .issue-select-wrap {
+    max-width: none;
+    flex: 1 1 auto;
+  }
+
+  .issue-select {
+    height: 38px;
+    padding: 0 26px 0 10px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    line-height: 36px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%2376726A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+  }
+
+  .mobile-reader-actions {
+    display: flex;
+    align-items: center;
     gap: 6px;
+    flex-shrink: 0;
   }
 
-  .bar-btn {
-    padding: 6px 8px;
-    font-size: 0.76rem;
+  .mobile-aa-btn,
+  .mobile-bm-btn {
+    height: 38px;
+    min-width: 40px;
+    padding: 0 11px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
   }
 
-  .font-pct-btn {
-    display: none;
+  .mobile-reader-sheet {
+    position: sticky;
+    top: 54px;
+    z-index: 49;
+    background: var(--surface);
+    border-bottom: 1px solid var(--hair-strong);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .sheet-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .sheet-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .sheet-font-controls,
+  .sheet-mode-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .sheet-btn,
+  .sheet-mode-btn,
+  .sheet-share-btn {
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--hair-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .sheet-pct-btn {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    min-width: 56px;
+    border-color: var(--hair);
+  }
+
+  .sheet-mode-btn.is-active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .sheet-share-btn {
+    width: 100%;
+    background: var(--surface-alt);
   }
 
   .reader-footer-inner {
@@ -1572,39 +2009,5 @@ html[data-theme="dark"] .reader-bar {
   .nav-home-btn {
     grid-column: 1 / -1;
     order: 3;
-  }
-}
-
-@media (max-width: 600px) {
-  .archive-grid {
-    grid-template-columns: 1fr;
-    row-gap: 28px;
-  }
-
-  .cover-spread-wrap {
-    padding: 26px 0 34px;
-  }
-
-  .cover-mat {
-    padding: 10px;
-  }
-
-  .quote-band {
-    padding: 42px 18px;
-  }
-
-  .issue-select-wrap {
-    max-width: 145px;
-  }
-
-  .issue-select {
-    height: 32px;
-    padding: 4px 8px;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-
-  .bar-back-btn span:last-child {
-    display: none;
   }
 }
