@@ -27,6 +27,7 @@
     searchOpen: false,
     currentIssueId: null,
     frameCleanup: null,
+    deferredInstallPrompt: null,
     toastTimer: null
   };
 
@@ -35,9 +36,16 @@
     readerView: document.getElementById('readerView'),
     todayDateText: document.getElementById('todayDateText'),
     volIssueText: document.getElementById('volIssueText'),
+    installAppBtn: document.getElementById('installAppBtn'),
     searchToggleBtn: document.getElementById('searchToggleBtn'),
     themeToggleBtn: document.getElementById('themeToggleBtn'),
     themeToggleLabel: document.getElementById('themeToggleLabel'),
+    installModal: document.getElementById('installModal'),
+    installBackdrop: document.getElementById('installBackdrop'),
+    closeInstallModalBtn: document.getElementById('closeInstallModalBtn'),
+    confirmInstallModalBtn: document.getElementById('confirmInstallModalBtn'),
+    installGuideBody: document.getElementById('installGuideBody'),
+    copySiteUrlBtn: document.getElementById('copySiteUrlBtn'),
     searchDrawer: document.getElementById('searchDrawer'),
     searchInput: document.getElementById('searchInput'),
     searchCountMeta: document.getElementById('searchCountMeta'),
@@ -117,6 +125,47 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function preventKoreanOrphan(text) {
+    const str = String(text == null ? '' : text);
+    if (!str) return '';
+    const m = str.match(/^([\s\S]*\S)[ \t]+(\S+)\s*$/);
+    if (!m) return str;
+    const before = m[1];
+    const lastWord = m[2];
+    if (/https?:\/\/|www\./i.test(lastWord)) return str;
+    const prevMatch = before.match(/(\S+)$/);
+    const prevWord = prevMatch ? prevMatch[1] : '';
+    if (lastWord.length <= 8 && prevWord.length <= 10) {
+      return `${before}\u00A0${lastWord}`;
+    }
+    return str;
+  }
+
+  function applyOrphanGuardToDocument(doc) {
+    if (!doc || !doc.documentElement || doc.documentElement.dataset.sanOrphanGuarded === '1') {
+      return;
+    }
+    doc.documentElement.dataset.sanOrphanGuarded = '1';
+
+    const targets = doc.querySelectorAll('h1, h2, h3, p, blockquote, figcaption');
+    for (const el of targets) {
+      if (el.closest('.sources-list')) continue;
+      const walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      let lastTextNode = null;
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || !node.nodeValue.trim()) continue;
+        const parentTag = node.parentElement && node.parentElement.tagName;
+        if (parentTag === 'SCRIPT' || parentTag === 'STYLE' || parentTag === 'CODE') continue;
+        if (parentTag === 'A' && /https?:\/\/|www\./i.test(node.nodeValue)) continue;
+        lastTextNode = node;
+      }
+      if (lastTextNode) {
+        lastTextNode.nodeValue = preventKoreanOrphan(lastTextNode.nodeValue);
+      }
+    }
   }
 
   function sanitizeCssColor(value, fallback) {
@@ -366,21 +415,21 @@
             ${read ? '<span class="mono-meta">· 완독</span>' : ''}
           </div>
 
-          <h2 class="cover-headline" data-open-id="${escapeHtml(latestIssue.id)}">${escapeHtml(latestIssue.title || latestIssue.shortTitle)}</h2>
-          ${latestIssue.deck ? `<p class="cover-deck">${escapeHtml(latestIssue.deck)}</p>` : ''}
+          <h2 class="cover-headline" data-open-id="${escapeHtml(latestIssue.id)}">${escapeHtml(preventKoreanOrphan(latestIssue.title || latestIssue.shortTitle))}</h2>
+          ${latestIssue.deck ? `<p class="cover-deck">${escapeHtml(preventKoreanOrphan(latestIssue.deck))}</p>` : ''}
 
           ${(wisdom || twist) ? `
             <div class="editorial-contrast">
               ${wisdom ? `
                 <div class="contrast-entry">
                   <span class="contrast-tag">CONVENTIONAL · 기존 상식</span>
-                  <p>${escapeHtml(wisdom)}</p>
+                  <p>${escapeHtml(preventKoreanOrphan(wisdom))}</p>
                 </div>
               ` : ''}
               ${twist ? `
                 <div class="contrast-entry is-twist">
                   <span class="contrast-tag">TWIST · 상식 비틀기</span>
-                  <p>${escapeHtml(twist)}</p>
+                  <p>${escapeHtml(preventKoreanOrphan(twist))}</p>
                 </div>
               ` : ''}
             </div>
@@ -429,7 +478,7 @@
     dom.quoteBand.innerHTML = `
       <div class="quote-band-inner">
         <span class="quote-mark" aria-hidden="true">“</span>
-        <blockquote class="quote-text">${escapeHtml(quote)}</blockquote>
+        <blockquote class="quote-text">${escapeHtml(preventKoreanOrphan(quote))}</blockquote>
         <div class="quote-attribution">— NO. ${escapeHtml(latestIssue.number || latestIssue.id)} 「${escapeHtml(refTitle)}」 중에서</div>
         <button type="button" class="quote-link-btn" data-open-id="${escapeHtml(latestIssue.id)}">이 호수 펼치기 →</button>
       </div>
@@ -460,8 +509,8 @@
 
         ${fieldLabel ? `<div class="mag-entry-field">${escapeHtml(fieldLabel)}</div>` : ''}
 
-        <h3 class="mag-entry-title" data-open-id="${escapeHtml(issue.id)}">${escapeHtml(issue.title || issue.shortTitle)}</h3>
-        ${summary ? `<p class="mag-entry-deck">${escapeHtml(summary)}</p>` : ''}
+        <h3 class="mag-entry-title" data-open-id="${escapeHtml(issue.id)}">${escapeHtml(preventKoreanOrphan(issue.title || issue.shortTitle))}</h3>
+        ${summary ? `<p class="mag-entry-deck">${escapeHtml(preventKoreanOrphan(summary))}</p>` : ''}
 
         <div class="mag-entry-foot">
           <div class="entry-foot-left">
@@ -488,8 +537,8 @@
         <span class="index-no">NO. ${escapeHtml(issue.number || issue.id)}</span>
         <span class="index-date">${escapeHtml(issue.date || '')}</span>
         <div class="index-main" data-open-id="${escapeHtml(issue.id)}">
-          <h3 class="index-title">${escapeHtml(issue.title || issue.shortTitle)}${read ? ' <span class="read-status-dot">· 완독</span>' : ''}</h3>
-          ${subLine ? `<p class="index-sub">${escapeHtml(subLine)}</p>` : ''}
+          <h3 class="index-title">${escapeHtml(preventKoreanOrphan(issue.title || issue.shortTitle))}${read ? ' <span class="read-status-dot">· 완독</span>' : ''}</h3>
+          ${subLine ? `<p class="index-sub">${escapeHtml(preventKoreanOrphan(subLine))}</p>` : ''}
         </div>
         <span class="index-field">${escapeHtml(fieldLabel)}</span>
         <span class="index-time">${Number(issue.readingMinutes) || 4} MIN</span>
@@ -736,6 +785,7 @@
           doc.head.appendChild(styleEl);
         }
 
+        applyOrphanGuardToDocument(doc);
         applyReaderPreferencesToFrame();
         dom.readerLoading.hidden = true;
 
@@ -819,6 +869,101 @@
     });
   }
 
+  function isStandaloneApp() {
+    return (
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function updateInstallButtonVisibility() {
+    if (!dom.installAppBtn) return;
+    dom.installAppBtn.hidden = isStandaloneApp();
+  }
+
+  function buildInstallGuideHtml() {
+    const ua = navigator.userAgent || '';
+    const isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+
+    if (isInApp) {
+      return `
+        <p>현재 <strong>인앱 브라우저(카카오톡·네이버 등)</strong>에서는 바로 설치가 제한될 수 있습니다.</p>
+        <ol class="install-steps">
+          <li>아래 <strong>주소 복사</strong> 버튼을 누르거나 우측 상단(또는 하단) 메뉴에서 <strong>다른 브라우저로 열기</strong>를 선택하세요.</li>
+          <li><strong>iPhone</strong>은 Safari에서, <strong>Android</strong>는 Chrome에서 연 뒤 다시 상단의 <strong>앱 설치</strong> 버튼을 누르면 홈 화면에 추가됩니다.</li>
+        </ol>
+      `;
+    }
+
+    if (isIOS) {
+      return `
+        <p>iPhone / iPad의 <strong>Safari</strong>에서 아래 순서로 홈 화면에 앱 아이콘을 추가할 수 있습니다.</p>
+        <ol class="install-steps">
+          <li>Safari 화면 하단(또는 상단)의 <strong>공유 버튼(⎋)</strong>을 누릅니다.</li>
+          <li>메뉴를 위로 올려 <strong>「홈 화면에 추가」</strong>를 선택합니다.</li>
+          <li>우측 상단 <strong>「추가」</strong>를 누르면 바탕화면에 <strong>상식 비틀기</strong> 앱이 생성됩니다.</li>
+        </ol>
+      `;
+    }
+
+    if (isAndroid) {
+      return `
+        <p>브라우저 메뉴에서 홈 화면에 바로 설치할 수 있습니다.</p>
+        <ol class="install-steps">
+          <li>Chrome 또는 삼성 인터넷 우측 상단의 <strong>⋮ 메뉴</strong>(또는 ☰ 메뉴)를 누릅니다.</li>
+          <li><strong>「앱 설치」</strong> 또는 <strong>「홈 화면에 추가」</strong>를 선택합니다.</li>
+          <li><strong>「설치」</strong>를 누르면 일반 앱처럼 전체 화면으로 실행됩니다.</li>
+        </ol>
+      `;
+    }
+
+    return `
+      <p>PC 브라우저에서도 독립 앱 창으로 설치해 매일 아침 바로 열어보실 수 있습니다.</p>
+      <ol class="install-steps">
+        <li>Chrome 또는 Edge 주소창 오른쪽 끝의 <strong>앱 설치 아이콘(⊕ / 모니터 화살표)</strong>을 클릭하세요.</li>
+        <li>또는 브라우저 우측 상단 <strong>⋮ 메뉴 → 저장 및 공유 → 페이지를 앱으로 설치</strong>를 선택하세요.</li>
+        <li>모바일에 설치하려면 아래 <strong>주소 복사</strong> 후 스마트폰 Safari(iOS) 또는 Chrome(Android)에서 열어주세요.</li>
+      </ol>
+    `;
+  }
+
+  function openInstallModal() {
+    if (!dom.installModal || !dom.installGuideBody) return;
+    dom.installGuideBody.innerHTML = buildInstallGuideHtml();
+    dom.installModal.hidden = false;
+  }
+
+  function closeInstallModal() {
+    if (!dom.installModal) return;
+    dom.installModal.hidden = true;
+  }
+
+  async function handleInstallButtonClick() {
+    if (state.deferredInstallPrompt) {
+      try {
+        state.deferredInstallPrompt.prompt();
+        const choice = await state.deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          state.deferredInstallPrompt = null;
+          updateInstallButtonVisibility();
+          return;
+        }
+      } catch (_err) {
+        // Fallback to manual guide modal below
+      }
+    }
+    openInstallModal();
+  }
+
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    });
+  }
+
   function toggleSearchDrawer(forceOpen) {
     const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !state.searchOpen;
     state.searchOpen = nextOpen;
@@ -830,6 +975,47 @@
   }
 
   function bindEvents() {
+    if (dom.installAppBtn) {
+      dom.installAppBtn.addEventListener('click', handleInstallButtonClick);
+    }
+    if (dom.installBackdrop) {
+      dom.installBackdrop.addEventListener('click', closeInstallModal);
+    }
+    if (dom.closeInstallModalBtn) {
+      dom.closeInstallModalBtn.addEventListener('click', closeInstallModal);
+    }
+    if (dom.confirmInstallModalBtn) {
+      dom.confirmInstallModalBtn.addEventListener('click', closeInstallModal);
+    }
+    if (dom.copySiteUrlBtn) {
+      dom.copySiteUrlBtn.addEventListener('click', async () => {
+        const baseUrl = window.location.origin + window.location.pathname;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(baseUrl);
+            showToast('매거진 주소를 복사했습니다.');
+            return;
+          }
+        } catch (_err) {
+          // Fallback below
+        }
+        showToast(baseUrl);
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      updateInstallButtonVisibility();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      state.deferredInstallPrompt = null;
+      closeInstallModal();
+      updateInstallButtonVisibility();
+      showToast('홈 화면에 앱이 설치되었습니다.');
+    });
+
     dom.themeToggleBtn.addEventListener('click', () => {
       state.prefs.portalTheme = state.prefs.portalTheme === 'dark' ? 'light' : 'dark';
       savePrefs();
@@ -1012,6 +1198,10 @@
     });
 
     window.addEventListener('keydown', (e) => {
+      if (dom.installModal && !dom.installModal.hidden) {
+        if (e.key === 'Escape') closeInstallModal();
+        return;
+      }
       if (dom.readerView.hidden) {
         if (e.key === '/' && document.activeElement !== dom.searchInput) {
           const tag = document.activeElement && document.activeElement.tagName;
@@ -1041,7 +1231,14 @@
 
   async function init() {
     applyPortalTheme();
+    updateInstallButtonVisibility();
+    registerServiceWorker();
     bindEvents();
+
+    const staticTagline = document.querySelector('.masthead-tagline');
+    if (staticTagline) staticTagline.textContent = preventKoreanOrphan(staticTagline.textContent);
+    const staticColophon = document.querySelector('.colophon-desc');
+    if (staticColophon) staticColophon.textContent = preventKoreanOrphan(staticColophon.textContent);
 
     const [indexRes, cssRes] = await Promise.allSettled([
       fetch(`./data/issues.json?t=${Date.now()}`, { cache: 'no-store' }),

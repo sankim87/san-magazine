@@ -51,6 +51,8 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -137,6 +139,7 @@ button {
   font-weight: 500;
   color: var(--ink-2);
   letter-spacing: 0.02em;
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
@@ -145,6 +148,29 @@ button {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.utility-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--hair-strong);
+  background: transparent;
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.utility-install-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 
 .masthead-center {
@@ -497,6 +523,7 @@ button {
   line-height: 1.28;
   letter-spacing: -0.025em;
   word-break: keep-all;
+  text-wrap: balance;
   cursor: pointer;
 }
 
@@ -512,6 +539,7 @@ button {
   font-size: 1.03rem;
   line-height: 1.72;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 
 /* Hairline Contrast Strip ("상식의 전복") */
@@ -553,6 +581,7 @@ button {
   font-size: 0.88rem;
   line-height: 1.56;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 
 .contrast-entry.is-twist p {
@@ -660,7 +689,9 @@ button {
   font-size: clamp(1.2rem, 2.15vw, 1.72rem);
   line-height: 1.62;
   letter-spacing: -0.015em;
-  max-width: 36ch;
+  max-width: 42ch;
+  word-break: keep-all;
+  text-wrap: balance;
 }
 
 .quote-attribution {
@@ -829,6 +860,7 @@ button {
   line-height: 1.4;
   letter-spacing: -0.02em;
   word-break: keep-all;
+  text-wrap: balance;
   cursor: pointer;
 }
 
@@ -842,6 +874,7 @@ button {
   font-size: 0.88rem;
   line-height: 1.62;
   color: var(--ink-2);
+  text-wrap: pretty;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -937,6 +970,7 @@ html[data-theme="dark"] .read-status-dot {
   font-size: 1.04rem;
   font-weight: 700;
   line-height: 1.38;
+  text-wrap: balance;
 }
 
 .index-main:hover .index-title {
@@ -988,11 +1022,14 @@ html[data-theme="dark"] .read-status-dot {
 .editorial-state h3 {
   margin: 8px 0 12px;
   font-family: var(--font-serif);
+  text-wrap: balance;
 }
 
+.editorial-state p,
 .empty-desc {
   color: var(--ink-2);
   margin: 0 0 18px;
+  text-wrap: pretty;
 }
 
 .setup-steps {
@@ -1044,6 +1081,7 @@ html[data-theme="dark"] .read-status-dot {
   font-size: 0.86rem;
   color: var(--ink-2);
   line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .colophon-meta {
@@ -1320,6 +1358,109 @@ html[data-theme="dark"] .reader-bar {
 }
 
 /* ==========================================================================
+   INSTALL PWA MODAL
+   ========================================================================== */
+.install-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.install-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 22, 20, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.install-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--hair-strong);
+  border-top: 3px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 26px 24px 22px;
+}
+
+.install-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.install-dialog-title {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.install-close-btn {
+  border: 1px solid var(--hair);
+  background: transparent;
+  color: var(--ink-2);
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.install-close-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.install-guide-body {
+  padding: 18px 0;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.install-guide-body p {
+  margin: 0 0 12px;
+}
+
+.install-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.install-steps strong {
+  color: var(--accent);
+}
+
+.install-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+/* ==========================================================================
    TOAST
    ========================================================================== */
 .toast {
@@ -1363,6 +1504,16 @@ html[data-theme="dark"] .reader-bar {
   .utility-inner {
     padding: 9px 16px;
     grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .utility-right {
+    gap: 6px;
+  }
+
+  .utility-install-btn {
+    padding: 4px 8px;
+    font-size: 0.74rem;
   }
 
   .utility-center,

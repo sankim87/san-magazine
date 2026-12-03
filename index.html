@@ -6,8 +6,13 @@
   <title>상식 비틀기 매거진</title>
   <meta name="description" content="매일 아침, 당연한 생각을 뒤집는 1일 1호 에디토리얼 매거진 아카이브">
   <meta name="theme-color" content="#171614">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="상식 비틀기">
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
-  <link rel="apple-touch-icon" href="./assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +39,7 @@
           </div>
 
           <div class="utility-right">
+            <button id="installAppBtn" type="button" class="utility-install-btn" title="홈 화면에 앱으로 설치">앱 설치</button>
             <button id="searchToggleBtn" type="button" class="utility-btn" aria-expanded="false" aria-controls="searchDrawer">
               <span>검색</span>
             </button>
@@ -247,6 +253,24 @@
         </button>
       </div>
     </nav>
+  </div>
+
+  <div id="installModal" class="install-modal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" hidden>
+    <div id="installBackdrop" class="install-backdrop"></div>
+    <div class="install-dialog">
+      <div class="install-dialog-head">
+        <div>
+          <span class="section-kicker">INSTALL AS APP</span>
+          <h2 id="installModalTitle" class="install-dialog-title">스마트폰·PC 앱으로 설치하기</h2>
+        </div>
+        <button id="closeInstallModalBtn" type="button" class="install-close-btn" aria-label="창 닫기">×</button>
+      </div>
+      <div id="installGuideBody" class="install-guide-body"></div>
+      <div class="install-dialog-actions">
+        <button id="copySiteUrlBtn" type="button" class="editorial-ghost-btn">주소 복사</button>
+        <button id="confirmInstallModalBtn" type="button" class="editorial-cta-btn">확인</button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

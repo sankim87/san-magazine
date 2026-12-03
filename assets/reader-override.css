@@ -18,6 +18,45 @@ html.san-enhanced body {
   margin: 0 !important;
 }
 
+html.san-enhanced,
+html.san-enhanced body,
+html.san-enhanced h1,
+html.san-enhanced h2,
+html.san-enhanced h3,
+html.san-enhanced h4,
+html.san-enhanced p,
+html.san-enhanced blockquote,
+html.san-enhanced li,
+html.san-enhanced figcaption,
+html.san-enhanced td,
+html.san-enhanced th {
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+}
+
+html.san-enhanced h1,
+html.san-enhanced h2,
+html.san-enhanced h3,
+html.san-enhanced .pull-quote,
+html.san-enhanced .fig-title {
+  text-wrap: balance !important;
+}
+
+html.san-enhanced p,
+html.san-enhanced .deck,
+html.san-enhanced .sec-lead,
+html.san-enhanced blockquote,
+html.san-enhanced li,
+html.san-enhanced figcaption {
+  text-wrap: pretty !important;
+}
+
+html.san-enhanced a,
+html.san-enhanced .sources-list a {
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
 html.san-enhanced * {
   box-sizing: border-box;
 }
