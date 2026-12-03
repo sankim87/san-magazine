@@ -1,5 +1,178 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": null,
-  "issues": []
+  "updatedAt": "2026-12-03T15:15:38+09:00",
+  "issues": [
+    {
+      "id": "004",
+      "number": "004",
+      "date": "2026-12-03",
+      "filename": "004_2026-12-03_생산적-불협화음-매거진.html",
+      "path": "issues/004.html",
+      "cover": "issues/covers/004.jpg",
+      "driveFileId": "1x7rMa2fPBnJegtOcG7UdUjOdHEWJgNbw",
+      "driveModifiedTime": "2026-12-02T23:03:00.827Z",
+      "sizeBytes": 291627,
+      "title": "비판 없는 브레인스토밍은 가장 평범한 답만 남긴다: 생산적 불협화음",
+      "shortTitle": "생산적 불협화음",
+      "deck": "“일단 비판하지 말고 화기애애하게 아이디어를 쏟아내자”는 회의실의 제1원칙은 심리학 실험에서 가장 비효율적인 방식으로 드러났습니다. 다수의 매끄러운 합의를 깨뜨리는 ‘진짜 반론’이 어떻게 집단 지성의 도약을 이끄는지 탐구합니다.",
+      "pullQuote": "“만장일치는 모두가 같은 생각을 하고 있다는 뜻이 아니라, 아무도 깊게 생각하지 않았다는 신호다.”",
+      "sections": [
+        "왜 화기애애한 회의가 혼자 생각할 때보다 못할까",
+        "다섯 가지 렌즈로 비틀어 본 ‘반론의 힘’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "사회심리학 · 인지과학 · 집단 지성",
+      "fields": [
+        "사회심리학",
+        "인지과학",
+        "집단 지성"
+      ],
+      "conventionalWisdom": "비판을 금지하고 화기애애하게 맞장구치는 브레인스토밍을 해야 창의적인 아이디어가 많이 나온다.",
+      "twistIdea": "비판 없는 브레인스토밍은 가장 평범한 답만 남긴다: 침묵 속의 독립 발상과 '진심 어린 소수 반론(생산적 불협화음)'이 부딪힐 때 집단 창의성이 폭발한다.",
+      "freshPoint": "70년 된 '브레인스토밍(비판 금지) 신화'를 실증 데이터로 뒤집고, 좋은 팀 문화를 '무조건적 맞장구'가 아닌 '아이디어를 안심하고 반박할 수 있는 상태'로 재정의함.",
+      "sources": "- 찰런 네메스 외(2001, 2004), 악마의 변호인 vs. 진짜 반론 및 집단 창의성 실험 (https://www.researchgate.net/publication/229780153_Devil's_advocate_versus_authentic_dissent_Stimulating_quantity_and_quality / https://psychology.berkeley.edu/people/charlan-j-nemeth)\n- 멀렌, 존슨 & 살라스(1991), 브레인스토밍 집단의 생산성 손실 메타분석 (https://www.tandfonline.com/doi/abs/10.1207/s15324834basp1201_1)\n- 위고 메르시에 & 당 스페르베르(2011), 이성의 논증 이론 (https://pubmed.ncbi.nlm.nih.gov/21447233/)",
+      "differentiation": "형식적인 '악마의 변호인' 역할극이 오히려 기존 입장을 강화하는 한계를 넘어, '사전 침묵 독립 집필 + 소수 반론 우선 공유' 프로토콜과 1인 작업 시 AI를 적대적 반론 파트너로 활용하는 방법론으로 확장함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F2F1F6",
+        "ink": "#13111C",
+        "ink2": "#262335",
+        "mute": "#4C495C",
+        "accent": "#3730A3",
+        "accent2": "#E11D48",
+        "bandBg": "#151324",
+        "bandInk": "#F8F7FC"
+      }
+    },
+    {
+      "id": "003",
+      "number": "003",
+      "date": "2026-12-02",
+      "filename": "003_2026-12-02_미완성의-추진력-매거진.html",
+      "path": "issues/003.html",
+      "cover": "issues/covers/003.jpg",
+      "driveFileId": "1vjWBmH8yH0DTK2mPXFTpUAU9yhaakXz2",
+      "driveModifiedTime": "2026-12-01T22:33:30.527Z",
+      "sizeBytes": 313828,
+      "title": "오늘 일을 다 끝내지 마라: 내일의 몰입을 부르는 ‘미완성의 설계’",
+      "shortTitle": "미완성의 추진력",
+      "deck": "하루 일과를 100% 깔끔하게 마무리하고 퇴근하는 습관은 뜻밖에도 다음 날 아침 가장 큰 시작 저항을 만듭니다. 문학 거장의 집필 규칙과 게슈탈트 심리학을 결합해, 흐름의 정점에서 의도적으로 멈추는 기술을 제안합니다.",
+      "pullQuote": "“드라마가 가장 극적인 순간에 다음 화를 예고하듯, 어제의 내가 내일의 나에게 ‘클리프행어(Cliffhanger)’를 남겨라.”",
+      "sections": [
+        "완벽한 마무리가 왜 내일 아침의 슬럼프를 부르는가",
+        "다섯 가지 렌즈로 비틀어 본 ‘미완성의 기술’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 인문학·심리학 사례와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "인지심리학 · 문학 창작론 · 업무 리추얼",
+      "fields": [
+        "인지심리학",
+        "문학 창작론",
+        "업무 리추얼"
+      ],
+      "conventionalWisdom": "오늘 맡은 일은 오늘 안에 100% 깔끔하게 매듭짓고 퇴근해야 다음 날 홀가분하게 새 일을 시작할 수 있다.",
+      "twistIdea": "오늘 일을 다 끝내지 마라: 가장 잘 풀리는 85% 지점(문장 절반)에서 의도적으로 멈추는 '미완성의 설계(내리막길 주차)'가 내일 아침의 즉각적인 몰입을 만든다.",
+      "freshPoint": "'미완성 = 미루기·게으름'이라는 도덕적 통념을 뒤집고, 드라마의 '클리프행어(절단신공)' 기법과 게슈탈트 뇌과학을 결합해 어제의 내가 내일의 나에게 추진력을 선물하는 기술로 재해석함.",
+      "sources": "- 블루마 자이가르니크(1927), 자이가르니크 효과 (https://en.wikipedia.org/wiki/Zeigarnik_effect) / 미완성 과제 1.9배 회상 (https://www.ux-republic.com/en/the-effects-of-zeigarnik-and-dovsyankina/)\n- 마리야 옵샨키나(1928), 옵샨키나 효과 (https://en.wikipedia.org/wiki/Ovsiankina_effect)\n- 어니스트 헤밍웨이(1932–1958), 다음 장면을 알 때 멈추는 집필 규칙 및 빙산 이론 (https://journalspress.com/the-ernest-hemingway-theory-of-composition/)\n- 테레사 아마빌레(2011), 전진의 법칙(The Progress Principle) (https://www.hbs.edu/faculty/Pages/item.aspx?num=40692)",
+      "differentiation": "미완성 과제가 주는 불안과 추진력을 분리하여, 퇴근 직전 '다음 첫 문장 절반 + 3줄 점화 메모'만 남겨 불안 없이 다음 날 시동 에너지만 아끼는 '내리막길 주차 4단계 프로토콜'로 일반화함.",
+      "readingMinutes": 8,
+      "palette": {
+        "paper": "#EEF2F0",
+        "ink": "#111827",
+        "ink2": "#1F2937",
+        "mute": "#4B5563",
+        "accent": "#0F766E",
+        "accent2": "#B45309",
+        "bandBg": "#10241E",
+        "bandInk": "#F8FAFC"
+      }
+    },
+    {
+      "id": "002",
+      "number": "002",
+      "date": "2026-12-01",
+      "filename": "002_2026-12-01_전략적-병목-설계-매거진.html",
+      "path": "issues/002.html",
+      "cover": "issues/covers/002.jpg",
+      "driveFileId": "1d-I68MQDHljYqSe-vSOFNpOa1wVHTO-e",
+      "driveModifiedTime": "2026-11-30T22:53:01.280Z",
+      "sizeBytes": 1338111,
+      "title": "지름길을 없애야 모두가 빨라진다: 전략적 병목 설계",
+      "shortTitle": "전략적 병목 설계",
+      "deck": "도로를 넓히고 선택지를 늘릴수록 효율이 올라간다는 믿음은 종종 정반대의 결과를 낳습니다. 도시공학의 수학적 역설과 행동경제학의 실험을 엮어, ‘의도적 제거’가 속도와 만족을 되살리는 원리를 살핍니다.",
+      "pullQuote": "“최고의 설계자는 길을 하나 더 뚫는 사람이 아니라, 모두가 막히는 지름길을 과감히 닫는 사람이다.”",
+      "sections": [
+        "선택지를 하나 더했는데 왜 모두가 늦어지는가",
+        "다섯 가지 렌즈로 비틀어 본 ‘제거의 효율’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "도시공학 · 경제학 · 행동심리학",
+      "fields": [
+        "도시공학",
+        "경제학",
+        "행동심리학"
+      ],
+      "conventionalWisdom": "도로를 넓히고 선택지(경로·옵션)를 늘릴수록 이동과 의사결정이 더 빠르고 효율적이 된다.",
+      "twistIdea": "지름길을 없애야 모두가 빨라진다: '전략적 병목 설계(Strategic Bottleneck Design)'로 의도적 제거와 마찰을 설계할 때 흐름과 만족도가 극대화된다.",
+      "freshPoint": "문제가 생기면 기능·경로·옵션을 덧붙이려는 '덧셈 본능'을 정면 반박하고, 도시 교통공학(브라에스의 역설)과 소비자 심리학(선택의 역설)을 '과잉 연결의 병목'이라는 단일 원리로 통합함.",
+      "sources": "- 디트리히 브라에스(1968), 브라에스의 역설 / 서울 청계천 복원 사례\n- 아이엔가 & 레퍼(2000), 선택 과부하 잼 실험\n- 배리 슈워츠(2004), 선택의 역설",
+      "differentiation": "단순한 미니멀리즘이나 개별 학문 설명을 넘어, 조직의 실시간 메신저·AI 도구·일상 루틴에서 '어느 가짜 지름길 1개를 폐쇄해야 전체 속도가 빨라지는지' 진단하는 4단계 운영 프로토콜로 전환함.",
+      "readingMinutes": 7,
+      "palette": {
+        "paper": "#EFF3F6",
+        "ink": "#0F172A",
+        "ink2": "#1E293B",
+        "mute": "#475569",
+        "accent": "#059669",
+        "accent2": "#1E40AF",
+        "bandBg": "#0F172A",
+        "bandInk": "#F8FAFC"
+      }
+    },
+    {
+      "id": "001",
+      "number": "001",
+      "date": "2026-11-30",
+      "filename": "001_2026-11-30_생산적-오해-매거진.html",
+      "path": "issues/001.html",
+      "cover": "issues/covers/001.jpg",
+      "driveFileId": "19N0cWUh4bm8xCLTpUUhIqr-KjyNwm7Sh",
+      "driveModifiedTime": "2026-11-30T03:16:27.491Z",
+      "sizeBytes": 5355488,
+      "title": "완벽한 이해는 복제일 뿐, 창조는 ‘생산적 오해’에서 시작된다",
+      "shortTitle": "생산적 오해",
+      "deck": "소통의 유일한 목표가 오해를 없애는 것이라면, 세상의 의미는 결코 늘어나지 않습니다. 인문학이 오래전부터 포착해 온 ‘창의적 오독’의 원리를 일상과 협업의 도구로 다시 읽습니다.",
+      "pullQuote": "“정확한 소통은 지금 가진 생각을 지켜주지만, 생산적 오해는 아직 태어나지 않은 생각을 데려온다.”",
+      "sections": [
+        "전달의 구조를 바꾸면 오해의 가치가 달라진다",
+        "다섯 가지 렌즈로 확장한 아이디어",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "이미 존재했던 인문학 사례와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "인문학 · 언어 · 창의성",
+      "fields": [
+        "인문학",
+        "언어",
+        "창의성"
+      ],
+      "conventionalWisdom": "오해는 소통의 실패이며, 말의 뜻이 100% 정확히 전달되어야 좋은 소통이다.",
+      "twistIdea": "완벽한 이해는 복제일 뿐, 문화와 창의성은 '생산적 오해(Creative Misreading)'에서 탄생한다.",
+      "freshPoint": "부정적 낙인이 찍힌 '오해·오독'을 창조의 촉매제로 전복하고, 모든 맥락을 100% 정렬하려는 AI·협업 시대에 '20% 해석 여백'의 역설적 가치를 제시함.",
+      "sources": "- 해럴드 블룸(1973), 영향에 대한 불안 (시적 오독)\n- 움베르토 에코(1962), 열린 예술작품\n- 마이클 레디(1979), 도관 은유",
+      "differentiation": "기존 문학비평·언어학의 사후적 해석을 넘어, 평범한 회의·창작·AI 협업에 바로 쓰는 '의도적 오독 4단계 워크숍' 프로토콜로 전환함.",
+      "readingMinutes": 7,
+      "palette": {
+        "paper": "#FBF9F5",
+        "ink": "#1C1917",
+        "ink2": "#352F2B",
+        "mute": "#57534E",
+        "accent": "#C2410C",
+        "accent2": "#0F766E",
+        "bandBg": "#16201F",
+        "bandInk": "#F5F3EF"
+      }
+    }
+  ]
 }
