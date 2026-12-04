@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-04T08:18:11+09:00",
+  "updatedAt": "2026-12-05T08:18:31+09:00",
   "issues": [
+    {
+      "id": "006",
+      "number": "006",
+      "date": "2026-12-05",
+      "filename": "006_2026-12-05_통제된-교란-설계-매거진.html",
+      "path": "issues/006.html",
+      "cover": "issues/covers/006.jpg",
+      "driveFileId": "1NRElhN4HI-XIWORSIoL-DRo_4rzkwzd_",
+      "driveModifiedTime": "2026-12-04T23:13:31.662Z",
+      "sizeBytes": 395098,
+      "title": "작은 산불을 다 끄면 숲 전체가 탄다: ‘통제된 교란’의 설계",
+      "shortTitle": "통제된 교란 설계",
+      "deck": "불안정과 작은 사고를 100% 차단할수록 시스템이 안전해질 것이라는 믿음은 생태계와 복잡한 조직에서 가장 위험한 착각입니다. 자연의 산불 관리 역설과 복잡계 과학을 통해, 주기적인 작은 충격이 어떻게 거대한 붕괴를 막는지 살펴봅니다.",
+      "pullQuote": "“진정한 안전은 폭풍이 오지 않기를 비는 것이 아니라, 맑은 날 스스로 작은 불을 놓아 숲의 바닥을 비워두는 것이다.”",
+      "sections": [
+        "98%의 진압 성공률이 왜 초대형 재앙을 키웠을까",
+        "다섯 가지 렌즈로 비틀어 본 ‘작은 불의 지혜’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "생태학 · 복잡계 과학 · 시스템 철학",
+      "fields": [
+        "생태학",
+        "복잡계 과학",
+        "시스템 철학"
+      ],
+      "conventionalWisdom": "작은 사고, 변동성, 불씨를 철저히 통제하고 0으로 없앨수록 숲과 조직, 삶이 가장 안전하게 유지된다.",
+      "twistIdea": "작은 산불을 다 끄면 숲 전체가 탄다: 주기적으로 안전한 범위의 작은 충격을 직접 넣는 '통제된 교란(처방 방화)'이 거대한 붕괴를 막고 장기 회복탄력성을 만든다.",
+      "freshPoint": "'안정성(흔들리지 않음)'과 '회복탄력성(흔들려도 살아남아 갱신됨)'을 분리하고, 산림청의 처방 방화·의학의 백신(호르메시스)·넷플릭스의 카오스 몽키를 하나의 원리로 관통시킴.",
+      "sources": "- C. S. 홀링(1973), 생태계의 회복탄력성과 안정성 (https://www.annualreviews.org/content/journals/10.1146/annurev.es.04.110173.000245)\n- 미국 산림청(1978–현재), 산불 진압의 역설(98% 진압)과 처방 방화 (https://www.pbslearningmedia.org/resource/nvitm-sci-firemanagement/how-prescribed-burns-help-wildfire-management-inside-the-megafire/)\n- 나심 탈레브(2012), 안티프래질과 호르메시스 (https://www.nateliason.com/notes/antifragile)\n- 넷플릭스(2011), 카오스 엔지니어링 및 장애 주입 (https://coralogix.com/blog/how-netflix-uses-fault-injection-to-truly-understand-their-resilience/)",
+      "differentiation": "거대 산림·인프라 이론을 개인의 커리어·지식 습관·팀 워크플로우에 적용하는 '일상용 처방 방화 4단계'로 번역하고, 위기가 닥친 뒤 버티는 사후 대응이 아닌 평온한 날 스스로 관성을 태우는 정기 예방 리추얼로 재구성함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F7F8F7",
+        "ink": "#111815",
+        "ink2": "#24302A",
+        "mute": "#4A5952",
+        "accent": "#D9480F",
+        "accent2": "#1B4332",
+        "bandBg": "#0E1F18",
+        "bandInk": "#F5F7F6"
+      }
+    },
     {
       "id": "005",
       "number": "005",
