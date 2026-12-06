@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-06T08:18:08+09:00",
+  "updatedAt": "2026-12-07T08:18:09+09:00",
   "issues": [
+    {
+      "id": "008",
+      "number": "008",
+      "date": "2026-12-07",
+      "filename": "008_2026-12-07_결함과-수선의-미학-매거진.html",
+      "path": "issues/008.html",
+      "cover": "issues/covers/008.jpg",
+      "driveFileId": "1nHaxC-S0m-oK4Ca3l2clQpU7olRyTCaM",
+      "driveModifiedTime": "2026-12-06T22:35:16.575Z",
+      "sizeBytes": 214885,
+      "title": "완벽한 새것보다 ‘흉터가 남은 수선’이 더 강하고 아름답다",
+      "shortTitle": "결함과 수선의 미학",
+      "deck": "흠집 하나 없는 무결점의 상태를 영원히 유지하려 애쓸수록, 사물과 건축 그리고 인간의 관계는 오히려 차갑고 쉽게 버려지는 존재가 됩니다. 공예 미학·건축 이론·사회심리학이 공통으로 가리키는 ‘결함과 에이징의 설계’를 탐구합니다.",
+      "pullQuote": "“공장에서 막 나온 새것은 누구의 것도 아니지만, 한 번 부러져 금빛으로 이어 붙인 그릇은 세상에 단 하나뿐이다.”",
+      "sections": [
+        "왜 흠잡을 데 없는 완벽함이 오히려 거리를 두고 쉽게 폐기될까",
+        "다섯 가지 렌즈로 비틀어 본 ‘결함의 힘’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 인문학·심리학 사례와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "미학 · 건축 디자인 · 사회심리학",
+      "fields": [
+        "미학",
+        "건축 디자인",
+        "사회심리학"
+      ],
+      "conventionalWisdom": "흠집 없고 새것처럼 반듯하게 유지되는 물건·결과물·사람이 가장 완벽하고 가치가 높다.",
+      "twistIdea": "완벽한 새것보다 '흉터가 남은 수선'이 더 강하고 아름답다: 시간의 마모와 수선 이력을 정직하게 드러내는 '결함과 에이징의 설계(킨츠기 미학)'가 대체 불가능한 신뢰와 매력을 완성한다.",
+      "freshPoint": "시간을 가치 하락(감가상각)의 적이 아닌 공동 제작자(파티나)로 전환하고, 생성형 AI가 무결점을 공짜로 찍어내는 시대에 '고유한 결함과 복구의 서사'가 오히려 가장 높은 인간적 프리미엄이 된다는 역설을 찌름.",
+      "sources": "- 킨츠기(16세기~), 금계 공예 철학 (https://www.si.edu/collections/snapshot/beauty-broken-objects)\n- 엘리엇 애런슨 외(1966), 실수 효과(Pratfall Effect) (https://www.semanticscholar.org/paper/The-effect-of-a-pratfall-on-increasing-Aronson-Willerman/fc459a6aaed5ccec7c8d48e0796bd2eb87719d37)\n- 스튜어트 브랜드(1994), 건물은 어떻게 배우는가 (https://en.wikipedia.org/wiki/How_Buildings_Learn)\n- 유리코 사이토(2017), 일상 미학에서의 불완전성 (https://digitalcommons.risd.edu/liberalarts_contempaesthetics/vol15/iss1/15/)",
+      "differentiation": "킨츠기를 단순한 힐링 에세이에서 끌어올려 심리학(실수 효과)과 건축(로우 로드 적응형 구조)과 결합하고, AI 시대에 결과물 옆에 '수선 이력(Changelog)'을 드러내 신뢰를 높이는 4단계 에이징·킨츠기 설계법으로 번역함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#ECEFF2",
+        "ink": "#14161A",
+        "ink2": "#262C35",
+        "mute": "#4B5563",
+        "accent": "#B47B1E",
+        "accent2": "#1E293B",
+        "bandBg": "#14161A",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "007",
       "number": "007",
