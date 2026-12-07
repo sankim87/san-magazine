@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-07T08:18:09+09:00",
+  "updatedAt": "2026-12-08T08:18:10+09:00",
   "issues": [
+    {
+      "id": "009",
+      "number": "009",
+      "date": "2026-12-08",
+      "filename": "009_2026-12-08_굴절적응-혁신-매거진.html",
+      "path": "issues/009.html",
+      "cover": "issues/covers/009.jpg",
+      "driveFileId": "1HMYsxmk1Va3w3KTOAQppQmfFrr7tzX5h",
+      "driveModifiedTime": "2026-12-07T22:48:02.360Z",
+      "sizeBytes": 408583,
+      "title": "새의 깃털은 날기 위해 생기지 않았다: 용도를 배신하는 ‘굴절적응’의 혁신",
+      "shortTitle": "굴절적응 혁신",
+      "deck": "위대한 발명과 생물의 기관은 처음부터 그 목표를 향해 정교하게 설계된다는 믿음은 사후적 착각입니다. 체온 유지를 위해 태어난 깃털이 하늘을 열었듯, 원래 용도를 배신해 전혀 다른 맥락으로 전용하는 ‘굴절적응(Exaptation)’의 원리를 살핍니다.",
+      "pullQuote": "“자연과 역사는 백지에서 발명하지 않는다. 이미 손에 쥔 것의 원래 용도를 과감히 배신할 때 새 세계가 열린다.”",
+      "sections": [
+        "목표 중심 설계가 놓치는 혁신의 제3 통로",
+        "다섯 가지 렌즈로 비틀어 본 ‘목적의 배신’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "진화생물학 · 기술사 · 혁신 전략",
+      "fields": [
+        "진화생물학",
+        "기술사",
+        "혁신 전략"
+      ],
+      "conventionalWisdom": "새의 깃털은 하늘을 날기 위해 진화했고, 위대한 발명과 혁신은 명확한 목표와 용도를 먼저 설정한 뒤 최적화하는 과정에서 탄생한다.",
+      "twistIdea": "새의 깃털은 원래 체온 유지(보온)와 과시용으로 생겼다가 나중에 비행 도구로 전용된 '굴절적응(Exaptation)'의 산물이다. 진화와 기술사의 도약은 원래의 목적을 배신하고 기존 자산의 숨은 부수 효과를 낯선 맥락에 훔쳐다 쓸 때 일어난다.",
+      "freshPoint": "목적 지향적 최적화(적응)의 함정을 깨고, '목적의 배신'과 '실패작·부산물의 용도 전환'을 혁신의 제3경로(굴절적응)로 재정의하며, 5가지 창의적 렌즈(거꾸로·합체·극단·시점 전환·재해석)로 진화·기술·조직 전략을 하나의 프레임으로 관통함.",
+      "sources": "Gould & Vrba(1982), Exaptation—a missing term in the science of form, Paleobiology (https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A672662BA208D220B9F9A06DE5D804B8/S0094837300004310a.pdf/exaptationa_missing_term_in_the_science_of_form.pdf); Andriani & Cattani(2016), Exaptation as source of creativity, innovation, and diversity, Industrial and Corporate Change (https://academic.oup.com/icc/article-abstract/25/1/115/2449848); Nick Sgobba(2024), Understanding Technology Exaptation (https://medium.com/@nicksgobba/understanding-technology-exaptation-a-catalyst-for-innovation-creative-approaches-to-the-4f53efa6de2b); The Businesstype(2023), Managing Exaptation to Foster Business Opportunities (https://www.thebusinesstype.org/post/exaptation)",
+      "differentiation": "생물학 개념인 굴절적응을 레이더 마그네트론→전자레인지, 에디슨 전기펜→타투 머신, 포도주 압착기→인쇄기 등 기술사 사례와 3M 15% 룰 등 조직 전략으로 연결해, 개인과 팀이 '실패작·부산물 재분류 프로토콜'로 바로 실행할 수 있게 설계함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#FFFFFF",
+        "ink": "#101820",
+        "ink2": "#24303B",
+        "mute": "#4B5563",
+        "accent": "#0369A1",
+        "accent2": "#CA8A04",
+        "bandBg": "#0C1A24",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "008",
       "number": "008",
