@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-08T08:18:10+09:00",
+  "updatedAt": "2026-12-09T08:18:09+09:00",
   "issues": [
+    {
+      "id": "010",
+      "number": "010",
+      "date": "2026-12-09",
+      "filename": "010_2026-12-09_열린-호혜와-신뢰의-기원-매거진.html",
+      "path": "issues/010.html",
+      "cover": "issues/covers/010.jpg",
+      "driveFileId": "1-FiL1FBXWFI82LrUSxEb4lRMaRYPnszF",
+      "driveModifiedTime": "2026-12-08T23:12:36.541Z",
+      "sizeBytes": 369945,
+      "title": "물물교환은 없었다: 돈보다 먼저 온 ‘열린 빚’과 신뢰의 설계",
+      "shortTitle": "열린 호혜와 신뢰의 기원",
+      "deck": "“인류는 닭과 신발을 맞바꾸다 불편해서 화폐를 발명했다”는 경제학 교과서의 1장 이야기는 인류학적으로 한 번도 발견된 적 없는 신화입니다. 화폐보다 수천 년 앞선 ‘신용과 열린 부채’의 역사에서 현대 인간관계와 협업의 핵심 원리를 길어 올립니다.",
+      "pullQuote": "“빚이 전혀 없는 상태는 완전한 자유가 아니라, 누구와도 더 이상 이어질 이유가 없는 고립의 다른 이름일지 모른다.”",
+      "sections": [
+        "교과서의 화폐 진화 순서는 사실 거꾸로였다",
+        "다섯 가지 렌즈로 비틀어 본 ‘빚과 정산의 역설’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 인류학·역사학 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "경제인류학 · 역사학 · 사회학",
+      "fields": [
+        "경제인류학",
+        "역사학",
+        "사회학"
+      ],
+      "conventionalWisdom": "물물교환 → 화폐 발명 → 신용(빚) 순서로 경제가 진화했으며, 인간관계도 1원 단위까지 즉각 깔끔히 정산해야 뒤탈이 없다.",
+      "twistIdea": "물물교환은 없었다: 화폐보다 수천 년 앞선 신용과 부채의 역사처럼, 즉각적 1:1 정산은 관계를 닫아버리고 기분 좋게 남겨 둔 '열린 호혜(열린 빚)'가 신뢰 공동체를 잇는다.",
+      "freshPoint": "250년간 경제학 교과서 1장을 지배한 '물물교환 신화'를 고고학·인류학 사료로 역전시키고, 5,000년 전 수메르 점토판의 신용 장부를 현대의 1초 간편송금·더치페이 문화와 연결함.",
+      "sources": "- 캐럴라인 험프리(1985), 물물교환과 경제적 해체 (https://voidnetwork.gr/wp-content/uploads/2016/09/Barter-and-economic-disintegration-by-Caroline-Humphrey.pdf)\n- 데이비드 그레이버(2011), 부채, 그 첫 5,000년 (https://en.wikipedia.org/wiki/Debt:_The_First_5,000_Years)\n- 마르셀 모스(1925), 증여론 (https://en.wikipedia.org/wiki/The_Gift_(essay))\n- 우루크 점토판(BC 3300), 최초의 문자와 신용 기록 (https://www.citeco.fr/10000-years-history-economics/the-origins/emergence-of-lending-and-writing-initially-used-for-accounting)",
+      "differentiation": "거시 경제사 비판에 머물렀던 부채·증여 이론을 '거래 관계 vs. 호혜 관계' 구분과 시간차 보답 등 개인의 네트워킹·협업에 바로 쓰는 '열린 호혜 4단계 프로토콜'로 번역함.",
+      "readingMinutes": 8,
+      "palette": {
+        "paper": "#F1F3F5",
+        "ink": "#14181F",
+        "ink2": "#28303D",
+        "mute": "#4B5563",
+        "accent": "#B91C1C",
+        "accent2": "#1D4ED8",
+        "bandBg": "#111827",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "009",
       "number": "009",
