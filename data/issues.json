@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-10T08:18:10+09:00",
+  "updatedAt": "2026-12-11T08:18:08+09:00",
   "issues": [
+    {
+      "id": "012",
+      "number": "012",
+      "date": "2026-12-11",
+      "filename": "012_2026-12-11_낯섦의-시간-설계-매거진.html",
+      "path": "issues/012.html",
+      "cover": "issues/covers/012.jpg",
+      "driveFileId": "1g7Io1ozWFSkltvM1pK90dPWvaBPPRDz7",
+      "driveModifiedTime": "2026-12-10T23:09:46.450Z",
+      "sizeBytes": 242911,
+      "title": "완벽한 루틴이 당신의 1년을 삭제한다: ‘낯섦의 시간 설계’",
+      "shortTitle": "낯섦의 시간 설계",
+      "deck": "매일 같은 시간, 같은 출근길, 같은 효율적 루틴으로 빈틈없이 하루를 돌리면 인생이 알차고 길어질 것 같지만 뇌는 정반대로 작동합니다. 신경과학의 ‘반복 억제’와 문학의 ‘낯설게 하기’를 통해, 쏜살같이 사라지는 체감 수명을 되찾는 법을 탐구합니다.",
+      "pullQuote": "“인생의 길이는 심장이 뛴 횟수가 아니라, 뇌가 자동화를 멈추고 선명하게 녹화한 ‘낯선 장면의 개수’로 결정된다.”",
+      "sections": [
+        "왜 나이가 들수록 1년이 순식간에 지나갈까",
+        "다섯 가지 렌즈로 비틀어 본 ‘시간의 해상도’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "시간 인지과학 · 러시아 형식주의 미학 · 기억 심리학",
+      "fields": [
+        "시간 인지과학",
+        "러시아 형식주의 미학",
+        "기억 심리학"
+      ],
+      "conventionalWisdom": "매일 규칙적이고 최적화된 루틴으로 하루를 빈틈없이 반복해야 삶이 안정되고 시간도 알차게 쌓인다.",
+      "twistIdea": "완벽한 루틴이 당신의 1년을 삭제한다: 뇌의 반복 억제를 깨고 의도적으로 '낯선 기억의 앵커(마이크로 우회)'를 심는 '낯섦의 시간 설계'가 주관적 체감 수명을 확장한다.",
+      "freshPoint": "1분을 쪼개는 기존 '시간 관리'를 뇌의 기록 밀도를 높이는 '기억 해상도 관리'로 전환하고, 뇌과학의 오드볼 효과(이글먼)와 100년 전 문학이론의 낯설게 하기(쉬클롭스키)를 하나의 실용 프레임으로 결합함.",
+      "sources": "- 윌리엄 제임스(1890), 심리학의 원리 15장: 시간 지각 (https://psychclassics.yorku.ca/James/Principles/prin15.htm)\n- 빅토르 쉬클롭스키(1917), 예술의 기법: 낯설게 하기 (https://openspaceofdemocracy.wordpress.com/wp-content/uploads/2017/03/shklovsky-art-as-technique.pdf)\n- 바니 파리야다트 & 데이비드 이글먼(2007, 2012), 신경 반복 억제와 오드볼 효과 (https://pubmed.ncbi.nlm.nih.gov/23251340/ / https://eagleman.com/latest/brain-time/)\n- 클라우디아 해먼드(2012), 휴가의 역설(Time Warped) (https://www.themarginalian.org/2013/07/15/time-warped-claudia-hammond/)",
+      "differentiation": "거창한 해외여행이나 큰 이벤트 대신 평일 루틴 속에 비용 0원의 '주 2회 마이크로 우회'를 배치하는 4단계 실천법으로 번역하고, 초개인화 추천 알고리즘과 내비게이션이 체감 수명을 단축시키는 현대적 역설을 짚어냄.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F6F4EE",
+        "ink": "#141413",
+        "ink2": "#2B2A27",
+        "mute": "#57534E",
+        "accent": "#1D4ED8",
+        "accent2": "#B45309",
+        "bandBg": "#11192B",
+        "bandInk": "#F8F7F2"
+      }
+    },
     {
       "id": "011",
       "number": "011",
