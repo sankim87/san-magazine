@@ -1021,10 +1021,6 @@ html[data-theme="dark"] .read-status-dot {
   text-align: center;
 }
 
-.editorial-state.empty-guide {
-  text-align: left;
-}
-
 .editorial-state h2,
 .editorial-state h3 {
   margin: 8px 0 12px;
@@ -1032,28 +1028,35 @@ html[data-theme="dark"] .read-status-dot {
   text-wrap: balance;
 }
 
-.editorial-state p,
-.empty-desc {
+.editorial-state p {
   color: var(--ink-2);
   margin: 0 0 18px;
   text-wrap: pretty;
 }
 
-.setup-steps {
-  margin: 0;
-  padding-left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.92rem;
-  color: var(--ink-2);
+.archive-notice {
+  max-width: 540px;
+  padding: clamp(24px, 5vw, 42px) 18px;
+  background: var(--surface);
 }
 
-.setup-steps code {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  padding: 2px 6px;
-  background: var(--surface-alt);
+.archive-notice .section-kicker {
+  color: var(--accent);
+}
+
+.archive-notice h2 {
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  letter-spacing: -0.035em;
+}
+
+.archive-notice .editorial-cta-btn {
+  min-height: 44px;
+  justify-content: center;
+}
+
+.archive-notice .editorial-cta-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 /* ==========================================================================

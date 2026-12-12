@@ -19,6 +19,7 @@
 
   const state = {
     issues: [],
+    indexStatus: 'loading',
     updatedAt: null,
     overrideCss: '',
     prefs: loadPrefs(),
@@ -70,6 +71,10 @@
     noResultsState: document.getElementById('noResultsState'),
     resetFiltersBtn: document.getElementById('resetFiltersBtn'),
     emptyState: document.getElementById('emptyState'),
+    indexState: document.getElementById('indexState'),
+    indexMessage: document.getElementById('indexMessage'),
+    indexHint: document.getElementById('indexHint'),
+    retryIndexBtn: document.getElementById('retryIndexBtn'),
     colophonIssueCount: document.getElementById('colophonIssueCount'),
     colophonUpdated: document.getElementById('colophonUpdated'),
     colophonLatestBtn: document.getElementById('colophonLatestBtn'),
@@ -611,7 +616,7 @@
     } else {
       dom.volIssueText.textContent = 'VOL. 01 · ARCHIVE';
       if (dom.mobileVolBadge) dom.mobileVolBadge.textContent = 'ARCHIVE';
-      dom.colophonIssueCount.textContent = '0호';
+      dom.colophonIssueCount.textContent = state.indexStatus === 'ready' ? '0호' : '-';
       dom.colophonLatestBtn.hidden = true;
     }
 
@@ -628,11 +633,17 @@
       dom.quoteBand.hidden = true;
       dom.archiveSection.hidden = true;
       dom.noResultsState.hidden = true;
-      dom.emptyState.hidden = false;
+      dom.emptyState.hidden = state.indexStatus !== 'ready';
+      dom.indexState.hidden = state.indexStatus === 'ready';
+      const failed = state.indexStatus === 'error';
+      dom.indexMessage.textContent = failed ? '목록을 불러오지 못했습니다' : '발행 목록을 불러오는 중입니다';
+      dom.indexHint.hidden = !failed;
+      dom.retryIndexBtn.hidden = !failed;
       return;
     }
 
     dom.emptyState.hidden = true;
+    dom.indexState.hidden = true;
 
     const isDefaultFilter =
       state.filterStatus === 'all' &&
@@ -1380,36 +1391,60 @@
     const staticColophon = document.querySelector('.colophon-desc');
     if (staticColophon) staticColophon.textContent = preventKoreanOrphan(staticColophon.textContent);
 
-    const [indexRes, cssRes] = await Promise.allSettled([
-      fetch(`./data/issues.json?t=${Date.now()}`, { cache: 'no-store' }),
-      fetch('./assets/reader-override.css', { cache: 'no-store' })
-    ]);
+    dom.retryIndexBtn.addEventListener('click', loadArchive);
+    await loadArchive();
+  }
 
-    if (cssRes.status === 'fulfilled' && cssRes.value.ok) {
-      state.overrideCss = await cssRes.value.text();
-    }
-
-    if (indexRes.status === 'fulfilled' && indexRes.value.ok) {
-      try {
-        const data = await indexRes.value.json();
-        state.updatedAt = data.updatedAt || null;
-        const list = Array.isArray(data.issues) ? data.issues.slice() : [];
-        list.sort((a, b) => {
-          const dateCmp = String(b.date || '').localeCompare(String(a.date || ''));
-          if (dateCmp !== 0) return dateCmp;
-          return Number(b.number || b.id || 0) - Number(a.number || a.id || 0);
-        });
-        state.issues = list;
-      } catch (_err) {
-        state.issues = [];
+  async function loadArchive() {
+    const retry = state.indexStatus === 'error';
+    state.indexStatus = 'loading';
+    renderPortal();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    const options = { cache: 'no-store', signal: controller.signal };
+    try {
+      const [data, css] = await Promise.all([
+        fetch(`./data/issues.json?t=${Date.now()}`, options).then((res) => {
+          if (!res.ok) throw new Error('index unavailable');
+          return res.json();
+        }),
+        fetch('./assets/reader-override.css', options)
+          .then((res) => res.ok ? res.text() : '')
+          .catch(() => '') // 선택 사항인 읽기 스타일이 없어도 목록은 열 수 있다.
+      ]);
+      if (!Array.isArray(data?.issues)) throw new Error('invalid index');
+      const ids = new Set();
+      for (const issue of data.issues) {
+        if (typeof issue?.id !== 'string' || !issue.id.trim() || ids.has(issue.id) ||
+            (issue.fields != null && !Array.isArray(issue.fields))) {
+          throw new Error('invalid issue');
+        }
+        ids.add(issue.id);
       }
+      state.issues = data.issues.sort((a, b) => {
+        const dateCmp = String(b.date || '').localeCompare(String(a.date || ''));
+        return dateCmp || Number(b.number || b.id || 0) - Number(a.number || a.id || 0);
+      });
+      state.overrideCss = css;
+      state.updatedAt = typeof data.updatedAt === 'string' ? data.updatedAt : null;
+      state.indexStatus = 'ready';
+    } catch (_err) {
+      state.indexStatus = 'error';
+      renderPortal();
+      if (retry) dom.retryIndexBtn.focus();
+      return;
+    } finally {
+      clearTimeout(timer);
+      controller.abort();
     }
 
     const initialIssueId = getRouteIssueId();
     if (initialIssueId && state.issues.some((i) => i.id === initialIssueId)) {
       openIssue(initialIssueId);
+      if (retry) dom.backToPortalBtn.focus();
     } else {
       renderPortal();
+      if (retry) dom.statusTabs.find((tab) => tab.classList.contains('is-active'))?.focus();
     }
   }
 
