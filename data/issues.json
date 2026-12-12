@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-12T08:18:11+09:00",
+  "updatedAt": "2026-12-13T08:18:09+09:00",
   "issues": [
+    {
+      "id": "014",
+      "number": "014",
+      "date": "2026-12-13",
+      "filename": "014_2026-12-13_이분할-수면과-새벽-여백-매거진.html",
+      "path": "issues/014.html",
+      "cover": "issues/covers/014.jpg",
+      "driveFileId": "1YbNj39l97TNmTFLnt4sKByERNLJcb9Wq",
+      "driveModifiedTime": "2026-12-12T22:30:59.406Z",
+      "sizeBytes": 236720,
+      "title": "새벽에 깨는 것은 불면증이 아니다: ‘이분할 수면’과 새벽 여백의 재발견",
+      "shortTitle": "이분할 수면과 새벽 여백",
+      "deck": "밤에 한 번도 깨지 않고 8시간을 내리 자는 ‘통잠’이 유일한 정상이라는 믿음은 산업혁명과 인공조명이 만들어낸 최근 200년의 표준입니다. 역사학과 시간생물학이 밝혀낸 두 번의 잠과 그 사이 고요한 간극의 의미를 들여다봅니다.",
+      "pullQuote": "“당신이 새벽 3시에 깨어나는 이유는 몸이 고장 나서는 아닐지 모른다. 어쩌면 우리 몸이 200년 전 인류의 오래된 밤의 리듬을 기억해 낸 것뿐이다.”",
+      "sections": [
+        "인공조명을 끄면 인체의 밤은 왜 둘로 나뉘는가",
+        "다섯 가지 렌즈로 비틀어 본 ‘밤의 재발견’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 역사·수면 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "역사학 · 시간생물학 · 문화인류학",
+      "fields": [
+        "역사학",
+        "시간생물학",
+        "문화인류학"
+      ],
+      "conventionalWisdom": "밤에 깨지 않고 8시간 연속으로 자는 통잠이 건강한 수면이며, 새벽에 눈이 떠지면 수면 장애나 불면증이다.",
+      "twistIdea": "새벽에 깨는 것은 불면증이 아니다: 8시간 통잠은 산업혁명과 인공조명이 만든 근대 표준이며, 인류의 수면은 원래 '첫 번째 잠'과 '두 번째 잠' 사이 고요한 사유의 간극을 품는 유연한 리듬(이분할 수면)이다.",
+      "freshPoint": "'중도 각성 = 불면증'이라는 현대적 강박과 수면 점수 트래커의 부작용(Orthosomnia)을 역사학 사료와 시간생물학 실험(프로락틴 확장)으로 해체하고, 새벽의 틈새를 공포가 아닌 사유의 여백으로 재발견함.",
+      "sources": "- A. 로저 에커치(2001, 2005), 우리가 잃어버린 잠 / 전근대 이분할 수면 사료 (https://sites.google.com/vt.edu/roger-ekirch/sleep-research / https://www.scribd.com/document/207123391/EKIRCH-Sleep-We-Have-Lost)\n- 토머스 A. 웨어(1992, 1993), 짧은 광주기에서의 이분할 수면과 프로락틴 확장 실험 (https://pubmed.ncbi.nlm.nih.gov/10607034/ / https://www.thecoloradocenter.com/dA/0793a42fac/wehretal1993conservation.pdf)\n- Medical History / Cambridge University Press(2023), 초기 근대 이분할 수면 재검토 및 수면 유연성 (https://pmc.ncbi.nlm.nih.gov/articles/PMC10404514/)",
+      "differentiation": "억지로 밤중에 깨어나는 이분할 수면 찬양을 넘어 최신 의학사 재검토(2023)를 반영한 '수면 유연성' 관점을 제시하고, 새벽 중도 각성 시 스마트폰·시계 확인을 끊고 종이 노트로 불안을 비우는 '무불안 새벽 틈 4단계 리추얼'로 실용화함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F5F4F0",
+        "ink": "#141824",
+        "ink2": "#242B3D",
+        "mute": "#4A5368",
+        "accent": "#1E3A5F",
+        "accent2": "#B45309",
+        "bandBg": "#0F172A",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "013",
       "number": "013",
