@@ -151,20 +151,19 @@
         <button id="resetFiltersBtn" type="button" class="editorial-cta-btn">전체 호 보기</button>
       </section>
 
-      <!-- 초기 빈 상태 (동기화 전) -->
-      <section id="emptyState" class="editorial-state empty-guide" hidden>
-        <p class="section-kicker">FIRST EDITION SETUP</p>
-        <h2>아직 발행된 호수가 연결되지 않았습니다</h2>
-        <p class="empty-desc">
-          구글 드라이브의 <strong>상식 비틀기 매거진</strong> 폴더를 연결하면 기존에 발행된 <code>001</code>호부터 최신 호까지
-          커버 일러스트와 함께 자동으로 채워지고, 매일 아침 새 호수가 누적됩니다.
-        </p>
-        <ol class="setup-steps">
-          <li><strong>Google Apps Script</strong> 프로젝트에 <code>apps-script/sync.gs</code> 코드를 붙여넣고 저장합니다.</li>
-          <li><strong>프로젝트 설정 → 스크립트 속성</strong>에 <code>GITHUB_TOKEN</code>을 등록합니다.</li>
-          <li>편집기에서 <code>testConnection</code> → <code>syncMagazines</code> 순서로 실행합니다.</li>
-          <li><code>setupDailyTriggers</code>를 1회 실행하면 매일 오전 8시 15분 / 9시 자동 동기화됩니다.</li>
-        </ol>
+      <section id="indexState" class="editorial-state archive-notice" hidden>
+        <span class="section-kicker">EDITION ARCHIVE</span>
+        <div role="status" aria-atomic="true">
+          <h2 id="indexMessage"></h2>
+          <p id="indexHint" hidden>잠시 후 다시 시도해 주세요. 검색어와 필터는 그대로 유지됩니다.</p>
+        </div>
+        <button id="retryIndexBtn" class="editorial-cta-btn" type="button" hidden>목록 다시 불러오기</button>
+      </section>
+
+      <section id="emptyState" class="editorial-state archive-notice" hidden>
+        <span class="section-kicker">FIRST EDITION</span>
+        <h2>첫 호를 준비하고 있습니다</h2>
+        <p>발행된 매거진이 이곳에 차례로 쌓입니다.</p>
       </section>
     </main>
 

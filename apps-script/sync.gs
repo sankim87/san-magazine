@@ -69,9 +69,24 @@ function syncMagazines(forceAll) {
     return;
   }
 
+  // 1_... 과 001_...은 같은 경로를 사용하므로 첫 업로드 전에 전체를 검증한다.
+  const seen = new Map();
+  const candidates = htmlFiles.map((file) => {
+    const filename = file.getName();
+    const modified = file.getLastUpdated();
+    const parsedName = parseFilename_(filename, modified);
+    const id = parsedName.id;
+    if (!id) throw new Error(`호수를 확인해 주세요: ${filename}`);
+    if (seen.has(id)) {
+      throw new Error(`호수 중복 (${id}): ${seen.get(id)} / ${filename}`);
+    }
+    seen.set(id, filename);
+    return { file, filename, modified, parsedName };
+  });
+
   const treeMap = getRepoTreeMap_(token);
-  const existingIndex = fetchExistingIndex_(token);
-  const existingById = {};
+  const existingIndex = fetchExistingIndex_(token, treeMap[CONFIG.INDEX_PATH]);
+  const existingById = Object.create(null);
   if (existingIndex && Array.isArray(existingIndex.issues)) {
     existingIndex.issues.forEach((item) => {
       if (item && item.id) existingById[item.id] = item;
@@ -83,15 +98,12 @@ function syncMagazines(forceAll) {
   let uploadedCount = 0;
 
   // 발행 순서와 무관하게 파일명 오름차순으로 안정적으로 순회
-  htmlFiles.sort((a, b) => a.getName().localeCompare(b.getName(), 'ko'));
+  candidates.sort((a, b) => a.filename.localeCompare(b.filename, 'ko'));
 
-  htmlFiles.forEach((file) => {
-    const filename = file.getName();
+  candidates.forEach(({ file, filename, modified, parsedName }) => {
     const driveFileId = file.getId();
-    const driveModifiedTime = file.getLastUpdated().toISOString();
+    const driveModifiedTime = modified.toISOString();
     const fileSize = file.getSize();
-
-    const parsedName = parseFilename_(filename, file.getLastUpdated());
     const id = parsedName.id;
     const repoPath = `${CONFIG.ISSUES_DIR}/${id}.html`;
     const prevRecord = existingById[id];
@@ -588,28 +600,41 @@ function getRepoTreeMap_(token) {
   }
 
   const data = JSON.parse(res.text);
-  if (Array.isArray(data.tree)) {
-    data.tree.forEach((item) => {
-      if (item.type === 'blob' && item.path && item.sha) {
-        map[item.path] = item.sha;
-      }
-    });
+  if (data.truncated || !Array.isArray(data.tree)) {
+    throw new Error('GitHub 저장소의 전체 파일 목록을 확인할 수 없습니다.');
   }
+  data.tree.forEach((item) => {
+    if (item.type === 'blob' && item.path && item.sha) {
+      map[item.path] = item.sha;
+    }
+  });
   return map;
 }
 
-function fetchExistingIndex_(token) {
+function fetchExistingIndex_(token, indexSha) {
   const path = `/repos/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/contents/${CONFIG.INDEX_PATH}?ref=${encodeURIComponent(CONFIG.GITHUB_BRANCH)}`;
   const res = githubRequest_('GET', path, token, null, true, {
     Accept: 'application/vnd.github.raw+json'
   });
 
-  if (res.status !== 200) return null;
-  try {
-    return JSON.parse(res.text);
-  } catch (_err) {
-    return null;
+  // 첫 발행과 일시적인 읽기 실패를 구분해 부분 업로드를 방지한다.
+  if (res.status === 404 && !indexSha) return null;
+  if (res.status !== 200 || !indexSha) {
+    throw new Error(`기존 인덱스와 저장소 목록을 확인해 주세요 (HTTP ${res.status}).`);
   }
+  const data = JSON.parse(res.text);
+  if (!data || !Array.isArray(data.issues)) {
+    throw new Error('기존 인덱스의 issues 목록을 확인해 주세요.');
+  }
+  const ids = new Set();
+  data.issues.forEach((item) => {
+    if (!item || typeof item.id !== 'string' || !item.id.trim() || ids.has(item.id) ||
+        (item.fields != null && !Array.isArray(item.fields))) {
+      throw new Error('기존 인덱스의 호수와 분야 정보를 확인해 주세요.');
+    }
+    ids.add(item.id);
+  });
+  return data;
 }
 
 function putGithubFileBase64_(token, repoPath, base64Content, commitMessage, existingSha) {
