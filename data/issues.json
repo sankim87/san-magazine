@@ -1,7 +1,51 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-13T08:18:09+09:00",
+  "updatedAt": "2026-12-14T08:18:12+09:00",
   "issues": [
+    {
+      "id": "015",
+      "number": "015",
+      "date": "2026-12-14",
+      "filename": "015_2026-12-14_확률-공명과-적정-잡음-매거진.html",
+      "path": "issues/015.html",
+      "cover": "issues/covers/015.jpg",
+      "driveFileId": "18EPGJTv4JJqYwzmicAOh1ub-aNXTAjLu",
+      "driveModifiedTime": "2026-12-13T23:07:27.394Z",
+      "sizeBytes": 377077,
+      "title": "완전한 무음은 신호를 지운다: 약한 신호를 깨우는 ‘확률 공명’과 적정 잡음",
+      "shortTitle": "확률 공명과 적정 잡음",
+      "deck": "잡음(Noise)은 0%까지 없애야 할 불순물이라는 믿음은 물리학과 생물학, 음향공학에서 정반대로 뒤집힙니다. 문턱값 아래 잠들어 있던 미세한 신호와 창의적 발상을 수면 위로 끌어올리는 ‘적정 잡음’의 과학을 살핍니다.",
+      "pullQuote": "“완벽한 침묵은 약한 신호를 들리게 하는 것이 아니라, 문턱 아래의 미세한 진실을 영원히 묻어버린다.”",
+      "sections": [
+        "잡음을 더했는데 왜 신호가 더 또렷해지는가",
+        "다섯 가지 렌즈로 비틀어 본 ‘잡음의 해상도’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "물리학 · 신경생물학 · 음향공학 · 인지심리학",
+      "fields": [
+        "물리학",
+        "신경생물학",
+        "음향공학",
+        "인지심리학"
+      ],
+      "conventionalWisdom": "소음과 잡음은 신호를 방해하는 불순물이다. 주변 자극을 0으로 차단해야 가장 정확히 감지하고 깊이 집중할 수 있다.",
+      "twistIdea": "완전한 무음은 신호를 지운다: 역치 아래 숨은 미세한 신호와 추상적 창의성을 깨우는 '확률 공명(Stochastic Resonance)'과 적정 잡음(70dB·디더링)의 설계가 감지와 발상을 증폭시킨다.",
+      "freshPoint": "잡음이 늘면 신호가 나빠진다는 선형적 직관을 뒤집고, 지구 빙하기 물리학·가재 감각 신경·하이엔드 오디오 디더링·70dB 카페 창의성 실험을 '적정 잡음이 해상도를 높인다'는 하나의 원리로 통합함.",
+      "sources": "- 벤치, 수테라 & 불피아니(1981), 확률 공명 메커니즘 (https://www.researchgate.net/publication/231036526_The_mechanism_of_stochastic_resonance / https://iris.uniroma1.it/handle/11573/470061)\n- 더글라스, 윌켄스 & 모스(1993), 가재 기계수용기 확률 공명(Nature) (https://pubmed.ncbi.nlm.nih.gov/8377824/)\n- 메타, 주 & 치마(2012), 주변 소음(70dB)과 창의적 인지(JCR) (https://academic.oup.com/jcr/article-abstract/39/4/784/1798283)\n- 로버츠(1962) · 립시츠 외(1992), 디지털 양자화와 디더링 (https://www.convexoptimization.com/TOOLS/dither.pdf)",
+      "differentiation": "단순한 '백색소음 집중 팁'을 넘어 정밀 실행(50dB 정적)과 추상 발상(70dB 공명)을 분리하는 음향 스위칭 프로토콜을 제시하고, 초개인화 정보 피드에 15% 이질적 키워드를 섞는 '정보 디더링' 전략으로 확장함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F4F5F7",
+        "ink": "#12151C",
+        "ink2": "#242A36",
+        "mute": "#4B5563",
+        "accent": "#0E7490",
+        "accent2": "#C2410C",
+        "bandBg": "#111827",
+        "bandInk": "#F9FAFB"
+      }
+    },
     {
       "id": "014",
       "number": "014",
