@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-14T08:18:12+09:00",
+  "updatedAt": "2026-12-15T08:18:12+09:00",
   "issues": [
+    {
+      "id": "016",
+      "number": "016",
+      "date": "2026-12-15",
+      "filename": "016_2026-12-15_비측정-성역-설계-매거진.html",
+      "path": "issues/016.html",
+      "cover": "issues/covers/016.jpg",
+      "driveFileId": "1RoQ6pmLNyMCR5CLfahwhuU6GMkn-6r8P",
+      "driveModifiedTime": "2026-12-14T22:22:17.537Z",
+      "sizeBytes": 349466,
+      "title": "측정하는 순간 진짜 가치는 망가진다: 지표의 저주와 ‘비측정 성역’의 설계",
+      "shortTitle": "비측정 성역 설계",
+      "deck": "“측정할 수 없으면 관리할 수 없다”는 경영학의 금언은 숫자로 잴 수 없는 본질을 체계적으로 지워버립니다. 계량경제학의 굿하트 법칙과 사회통계학의 캠벨 법칙을 통해, 지표의 폭주를 막고 진짜 탁월함을 지키는 ‘비측정 성역’의 설계 원리를 살핍니다.",
+      "pullQuote": "“측정할 수 있는 모든 것이 중요한 것은 아니며, 정말 중요한 것의 상당수는 측정하는 순간 변질된다.”",
+      "sections": [
+        "왜 완벽한 KPI를 세울수록 현장은 기형적으로 변할까",
+        "다섯 가지 렌즈로 비틀어 본 ‘측정의 역설’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "계량경제학 · 사회통계학 · 조직철학",
+      "fields": [
+        "계량경제학",
+        "사회통계학",
+        "조직철학"
+      ],
+      "conventionalWisdom": "모든 성과와 습관을 정량적 수치(KPI·점수·랭킹)로 촘촘히 측정하고 보상할수록 조직과 개인이 빠르게 성장한다.",
+      "twistIdea": "측정하는 순간 진짜 가치는 망가진다: 지표가 목표가 되면 본질이 훼손되는 굿하트·캠벨의 법칙을 넘어, '견제 지표 쌍'과 숫자로 재지 않는 '비측정 성역'을 설계할 때 본질적 탁월함이 살아난다.",
+      "freshPoint": "대시보드 만능주의'를 정면 반박하며 지표를 진단(계기판)과 보상(채찍)에서 분리하는 원리를 제시하고, 1970년대 통화·공공정책 법칙을 현대인의 셀프 트래킹 피로와 AI 보상 해킹까지 하나의 프레임으로 관통시킴.",
+      "sources": "- 찰스 굿하트(1975) & 메릴린 스트래선(1997), 굿하트의 법칙 (https://en.wikipedia.org/wiki/Goodhart%27s_law / https://www.damtp.cam.ac.uk/user/mem2/papers/LHCE/goodhart.html)\n- 도널드 캠벨(1979), 캠벨의 법칙 (https://en.wikipedia.org/wiki/Campbell%27s_law / https://www.humanlearning.systems/uploads/08%20Assessing%20the%20Impact%20of%20Planned%20Social%20Change.pdf)\n- 호르스트 지베르트(2001), 역효과 인센티브·코브라 효과 (https://en.wikipedia.org/wiki/Perverse_incentive / https://tuengr.com/V16/16A2G.pdf)\n- 제리 Z. 뮬러(2018), 측정의 폭정(The Tyranny of Metrics) (https://www.researchgate.net/publication/390136535_Muller_Jerry_Z_2018_The_Tyranny_of_Metrics)",
+      "differentiation": "단순한 정량 지표 비판을 넘어, 어떤 영역은 대립 견제 지표로 진단하고 가장 소중한 핵심 창작·습관 1곳은 트래커와 별점을 끄는 '비측정 성역 4단계 설계 프로토콜'로 일상과 팀 운영에 바로 쓸 수 있게 번역함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F9F7F2",
+        "ink": "#1C1917",
+        "ink2": "#2E2926",
+        "mute": "#57504B",
+        "accent": "#881337",
+        "accent2": "#0E7490",
+        "bandBg": "#1B1216",
+        "bandInk": "#FAF7F5"
+      }
+    },
     {
       "id": "015",
       "number": "015",
