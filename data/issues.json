@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-15T08:18:12+09:00",
+  "updatedAt": "2026-12-16T08:18:09+09:00",
   "issues": [
+    {
+      "id": "017",
+      "number": "017",
+      "date": "2026-12-16",
+      "filename": "017_2026-12-16_약한-유대와-구조적-공백-매거진.html",
+      "path": "issues/017.html",
+      "cover": "issues/covers/017.jpg",
+      "driveFileId": "1qiaW6cOHtCWl3QRj_zD_6ypLid4fiNrJ",
+      "driveModifiedTime": "2026-12-15T22:40:53.905Z",
+      "sizeBytes": 376902,
+      "title": "절친이 아니라 ‘어색한 지인’이 인생을 바꾼다: 약한 유대와 구조적 공백",
+      "shortTitle": "약한 유대와 구조적 공백",
+      "deck": "자주 만나고 속마음을 나누는 끈끈한 인맥이 가장 큰 기회를 줄 것이라는 믿음은 네트워크 위상학 앞에서 완전히 뒤집힙니다. 사회학의 고전 이론과 대규모 링크드인 인과 실험을 통해, 1년에 한 번 스치는 ‘약한 유대’가 어떻게 전혀 다른 세계로 가는 다리가 되는지 살핍니다.",
+      "pullQuote": "“창의성은 천재의 머릿속에서 홀로 솟아나는 불꽃이 아니라, 서로 다른 두 세계의 ‘구조적 공백’을 건너온 번역의 산물이다.”",
+      "sections": [
+        "왜 나를 가장 아끼는 친구가 새 일자리를 못 구해 줄까",
+        "다섯 가지 렌즈로 비틀어 본 ‘느슨한 관계의 가치’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "네트워크 사회학 · 정보이론 · 경력 전략",
+      "fields": [
+        "네트워크 사회학",
+        "정보이론",
+        "경력 전략"
+      ],
+      "conventionalWisdom": "자주 연락하고 깊이 친해진 '강한 인맥(절친)'을 촘촘히 쌓아야 결정적인 기회와 고급 정보를 얻는다.",
+      "twistIdea": "절친이 아니라 '어색한 지인'이 인생을 바꾼다: 서로 단절된 세계의 구조적 공백을 잇는 '약한 유대(Weak Ties)' 가교가 새로운 기회와 독창적 아이디어의 통로가 된다.",
+      "freshPoint": "깊은 친밀감 = 높은 기회 가치'라는 관계 통념을 네트워크 위상학으로 해체하고, 인맥 관리를 외향적 사교가 아닌 저비용 '정보 위상학(시야 우위)'으로 재정의함.",
+      "sources": "- 마크 그라노베터(1973), 약한 유대의 힘(The Strength of Weak Ties) (https://snap.stanford.edu/class/cs224w-readings/granovetter73weakties.pdf)\n- 로널드 S. 버트(2004), 구조적 공백과 좋은 아이디어(Structural Holes and Good Ideas) (https://www.bebr.ufl.edu/sites/default/files/Burt%20-%202004%20-%20Structural%20Holes%20and%20Good%20Ideas.pdf)\n- 라지쿠마르·아랄 외(2022), 약한 유대의 인과 실험(Science 링크드인 연구) (https://pubmed.ncbi.nlm.nih.gov/36107999/ / https://ide.mit.edu/wp-content/uploads/2022/09/abl4476.pdf)",
+      "differentiation": "2022년 Science 인과 실험의 핵심 뉘앙스(적정 약함·디지털 산업 효과)를 반영하고, 함께 아는 친구만 추천하는 SNS 동질화 알고리즘을 거슬러 내향인도 감정 소모 없이 실행하는 '3섬 가교 4단계 프로토콜'로 번역함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F2F5F8",
+        "ink": "#0F172A",
+        "ink2": "#1E293B",
+        "mute": "#475569",
+        "accent": "#C2410C",
+        "accent2": "#1D4ED8",
+        "bandBg": "#0F1B2D",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "016",
       "number": "016",
