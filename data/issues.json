@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-16T08:18:09+09:00",
+  "updatedAt": "2026-12-17T08:18:09+09:00",
   "issues": [
+    {
+      "id": "018",
+      "number": "018",
+      "date": "2026-12-17",
+      "filename": "018_2026-12-17_효율의-역설과-충분성-상한선-매거진.html",
+      "path": "issues/018.html",
+      "cover": "issues/covers/018.jpg",
+      "driveFileId": "1orZ8aYL2BLDATfS-m1Gsa-uPFqIcAOqS",
+      "driveModifiedTime": "2026-12-16T22:34:45.410Z",
+      "sizeBytes": 403292,
+      "title": "효율이 높아질수록 일과 소비는 폭증한다: ‘충분성 상한선’의 설계",
+      "shortTitle": "효율의 역설과 충분성 상한선",
+      "deck": "기술이 에너지를 아끼고 업무 속도를 2배로 높여주면, 자원 소비와 노동 시간도 절반으로 줄어들 것이라는 기대는 160년 동안 한 번도 실현된 적이 없습니다. 1865년 석탄 경제학에서 2026년 AI 업무 자동화까지 반복되는 ‘제번스의 역설’을 넘어, 효율의 과실을 진짜 여유로 회수하는 법을 살핍니다.",
+      "pullQuote": "“효율은 시간을 만들어주는 기계가 아니라, 욕망과 기대치의 밸브를 활짝 열어젖히는 증폭기다.”",
+      "sections": [
+        "단위 효율이 좋아지는데 왜 전체 소비량은 늘어날까",
+        "다섯 가지 렌즈로 비틀어 본 ‘효율의 역설’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "자원경제학 · 기술사 · 환경철학",
+      "fields": [
+        "자원경제학",
+        "기술사",
+        "환경철학"
+      ],
+      "conventionalWisdom": "기계와 AI의 효율이 2배로 좋아지면, 자원 소비량과 하루 업무 시간도 자연스럽게 절반으로 줄어든다.",
+      "twistIdea": "효율이 높아질수록 일과 소비는 폭증한다: 1865년 석탄에서 2026년 AI 자동화까지 반복되는 '제번스의 역설(Jevons Paradox)'을 깨려면, 효율 개선이 아니라 '충분성 상한선(Sufficiency Cap)'을 먼저 설계해야 한다.",
+      "freshPoint": "'더 빠른 도구 = 더 많은 여유'라는 160년 된 근대 신화를 해체하고, 증기기관·가사 가전·저수지 효과·AI 추론 비용 하락을 '효율 증폭과 기준 인플레이션'이라는 하나의 구조로 관통시키며 '효율'에서 '충분성'으로 프레임을 전환함.",
+      "sources": "- 윌리엄 스탠리 제번스(1865), 석탄 문제(The Coal Question) 및 제번스의 역설 (https://johnbellamyfoster.org/wp-content/uploads/2016/09/William-Stanley-Jevons.pdf / https://en.wikipedia.org/wiki/Jevons_paradox)\n- 카줌, 브룩스 & 손더스(1979–1992), 카줌-브룩스 공준 및 반동 효과 (https://en.wikipedia.org/wiki/Khazzoom%E2%80%93Brookes_postulate / https://ukerc.rl.ac.uk/publications/working_paper/UKERC_Review_of_Evidence_for_the_Rebound_Effect_-_Technical_Report_5_Energy_productivity_and_economic_growth_studies.pdf)\n- 루스 슈워츠 코완(1983), 어머니를 위한 더 많은 일(More Work for Mother) (https://wellcomecollection.org/works/mf22vrxe)\n- AI 시대의 제번스 역설 분석(2025–2026) (https://news.northeastern.edu/2025/02/07/jevons-paradox-ai-future/ / https://www.mindstudio.ai/blog/jevons-paradox-ai-human-work-demand)",
+      "differentiation": "거시 자원·에너지 경제학 개념인 제번스의 역설과 가사노동 기술사를 현대 지식근로자의 AI·생산성 도구 번아웃 진단으로 연결하고, 자동화로 아낀 시간의 50% 이상을 즉시 여가·사색으로 격리하는 '충분성 상한선 4단계 프로토콜'로 번역함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F5F4F0",
+        "ink": "#18181B",
+        "ink2": "#27272A",
+        "mute": "#52525B",
+        "accent": "#0E7490",
+        "accent2": "#B45309",
+        "bandBg": "#141A1F",
+        "bandInk": "#F4F4F5"
+      }
+    },
     {
       "id": "017",
       "number": "017",
