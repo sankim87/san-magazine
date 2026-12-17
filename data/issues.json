@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-17T08:18:09+09:00",
+  "updatedAt": "2026-12-18T08:18:09+09:00",
   "issues": [
+    {
+      "id": "019",
+      "number": "019",
+      "date": "2026-12-18",
+      "filename": "019_2026-12-18_언어의-해상도와-파란색의-발명-매거진.html",
+      "path": "issues/019.html",
+      "cover": "issues/covers/019.jpg",
+      "driveFileId": "14xowkZWfnBDUM22hp54BSPFLMqJJNtee",
+      "driveModifiedTime": "2026-12-17T23:15:27.169Z",
+      "sizeBytes": 283106,
+      "title": "이름이 없으면 바다도 파랗게 보이지 않는다: ‘언어의 해상도’ 설계",
+      "shortTitle": "언어의 해상도와 파란색의 발명",
+      "deck": "색깔과 감각은 물리적 자극이므로 모든 인간이 똑같이 지각한다는 믿음은 고대 서사시와 현대 인지실험 앞에서 흔들립니다. 호메로스가 에게해를 ‘포도주빛’이라 부른 이유에서 출발해, 단어 하나가 우리의 감각 해상도를 어떻게 바꾸는지 탐구합니다.",
+      "pullQuote": "“단어가 늘어난다는 것은 사전을 외우는 일이 아니라, 세상을 보는 카메라의 화소(픽셀)를 업그레이드하는 일이다.”",
+      "sections": [
+        "인류는 왜 ‘파란색’을 가장 늦게 발명했을까",
+        "다섯 가지 렌즈로 비틀어 본 ‘어휘의 지각력’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 인문학·인지과학 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "고전 문헌학 · 언어인지과학 · 색채 인류학",
+      "fields": [
+        "고전 문헌학",
+        "언어인지과학",
+        "색채 인류학"
+      ],
+      "conventionalWisdom": "감각은 눈과 귀로 들어오는 객관적 물리 신호이며, 언어는 이미 본 것을 나중에 옮겨 적는 라벨일 뿐이다.",
+      "twistIdea": "이름이 없으면 바다도 파랗게 보이지 않는다: 언어는 지각의 라벨이 아니라 '광학 렌즈'이며, 미세한 차이에 고유한 경계 어휘를 붙일 때 뇌의 지각 해상도가 비로소 열린다.",
+      "freshPoint": "2,800년 전 호메로스의 '포도주빛 바다'와 2007년 PNAS 러시아어 파란색 시각 변별 실험을 연결해, 어휘 확장을 단순 암기가 아닌 '세상을 보는 카메라의 픽셀 업그레이드'로 재정의함.",
+      "sources": "- 윌리엄 글래드스턴(1858), 호메로스 연구 및 '포도주빛 바다' (https://en.wikipedia.org/wiki/Wine-dark_sea / https://www.psychologytoday.com/us/blog/priceless/202409/the-mystery-of-homers-wine-dark-sea)\n- 브렌트 벌린 & 폴 케이(1969), 기본 색채어의 보편성과 진화 서열 (https://en.wikipedia.org/wiki/Basic_Color_Terms / https://sites.socsci.uci.edu/~kjameson/ECST/Hardin_BerlinKayTheory.pdf)\n- 조너선 위나워 & 레라 보로디츠키 외(2007), 러시아의 파란색과 색채 변별(PNAS) (https://www.pnas.org/doi/10.1073/pnas.0701644104)\n- 가이 도이처(2010), 언어의 거울(Through the Language Glass) (https://www.theguardian.com/books/2010/jun/12/language-glass-colour-guy-deutscher)",
+      "differentiation": "모국어가 사고를 제약한다는 수동적 언어 상대성 논쟁을 넘어, 성인이 자주 쓰는 저해상도 만능어 3개를 금지하고 5가지 경계어로 분절해 관찰력과 AI 프롬프트 정밀도를 동시에 끌어올리는 '어휘 해상도 4단계 프로토콜'로 번역함.",
+      "readingMinutes": 10,
+      "palette": {
+        "paper": "#F8F7F4",
+        "ink": "#12151C",
+        "ink2": "#242A36",
+        "mute": "#4B5563",
+        "accent": "#1D4ED8",
+        "accent2": "#881337",
+        "bandBg": "#0B1528",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "018",
       "number": "018",
