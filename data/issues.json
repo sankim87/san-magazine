@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-18T08:18:09+09:00",
+  "updatedAt": "2026-12-19T08:18:10+09:00",
   "issues": [
+    {
+      "id": "020",
+      "number": "020",
+      "date": "2026-12-19",
+      "filename": "020_2026-12-19_동기-구축과-규범-경계-설계-매거진.html",
+      "path": "issues/020.html",
+      "cover": "issues/covers/020.jpg",
+      "driveFileId": "1WxLGMt1ex07TNCUu5nqhDoz1oYOBklm9",
+      "driveModifiedTime": "2026-12-18T23:05:22.220Z",
+      "sizeBytes": 335171,
+      "title": "벌금을 매기자 지각이 늘었다: 돈이 선의를 밀어내는 ‘동기 구축 효과’",
+      "shortTitle": "동기 구축과 규범 경계 설계",
+      "deck": "규칙 위반에 벌금을 물리고 좋은 행동에 현금 보상을 걸면 모두가 더 성실해질 것이라는 믿음은 종종 정반대의 결과를 낳습니다. 도덕적 규범의 자리에 가격표가 들어서는 순간 일어나는 비가역적 붕괴와, 두 세계를 분리하는 설계 원리를 살핍니다.",
+      "pullQuote": "“벌금은 잘못을 막는 채찍이 아니라, 그 잘못을 합법적으로 구매할 수 있는 ‘가격표’다.”",
+      "sections": [
+        "왜 벌금을 없앤 뒤에도 부모들은 계속 지각했을까",
+        "다섯 가지 렌즈로 비틀어 본 ‘가격표의 역설’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "행동경제학 · 법사회학 · 정치철학",
+      "fields": [
+        "행동경제학",
+        "법사회학",
+        "정치철학"
+      ],
+      "conventionalWisdom": "지각에 벌금을 매기고 좋은 행동에 현금 인센티브를 걸면, 손익 계산에 따라 사람들이 더 성실하고 열정적으로 움직인다.",
+      "twistIdea": "벌금을 매기자 지각이 늘었다: 소액 벌금과 보상이 도덕적 죄책감과 내재적 자부심을 몰아내는 '동기 구축 효과(Crowding-Out)'를 막으려면, 시장 규범과 사회적 규범의 경계(방화벽)를 분리 설계해야 한다.",
+      "freshPoint": "내재적 동기 + 금전적 보상 = 더 큰 동기'라는 경제학의 가산성 가정을 뒤집고, 어린이집 지각 벌금·헌혈 보상·기업 성과급·가정 교육을 '시장 규범의 침범과 비가역적 래칫 효과'라는 단일 프레임으로 관통시킴.",
+      "sources": "- 유리 그니지 & 알도 루스티키니(2000), 벌금은 가격이다(A Fine is a Price) (https://ideas.repec.org/a/ucp/jlstud/v29y2000i1p1-17.html / https://www.ius.uzh.ch/dam/jcr:ed3f9a0b-ab68-4cf6-a18c-a480b33c9456/Gneezy%20et%20al%20A%20Fine%20is%20a%20Price.pdf)\n- 리처드 티트머스(1970) · 멜스트룀 & 요하네손(2011), 헌혈과 동기 구축 현장 실험 (https://econweb.ucsd.edu/~jandreon/PhilanthropyAndFundraising/Volume%202/32%20Mellstrom%20Johannesson%202011.pdf)\n- 에드워드 데시, 리처드 쾨스트너 & 리처드 라이언(1999), 외적 보상이 내재적 동기에 미치는 영향 메타분석 (https://pubmed.ncbi.nlm.nih.gov/10589297/)\n- 마이클 샌델(2012), 돈으로 살 수 없는 것들 (https://sandel.scholars.harvard.edu/publications/what-money-cant-buy-moral-limits-markets)",
+      "differentiation": "금전 보상을 무조건 비판하는 도덕론을 넘어, 공정 계약 영역과 사회적 규범 영역을 가르는 '영토 분리 방화벽'과 헌혈 실험의 '기부 전환 옵션' 및 '비가역성 사전 테스트'를 결합한 4단계 실무 프로토콜로 구체화함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F8F5F0",
+        "ink": "#1C1917",
+        "ink2": "#2E2926",
+        "mute": "#57534E",
+        "accent": "#C2410C",
+        "accent2": "#1D4ED8",
+        "bandBg": "#17161B",
+        "bandInk": "#FAF8F5"
+      }
+    },
     {
       "id": "019",
       "number": "019",
