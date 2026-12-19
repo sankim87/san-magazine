@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-19T08:18:10+09:00",
+  "updatedAt": "2026-12-20T08:18:24+09:00",
   "issues": [
+    {
+      "id": "021",
+      "number": "021",
+      "date": "2026-12-20",
+      "filename": "021_2026-12-20_의도적-왜곡과-위상-지도-설계-매거진.html",
+      "path": "issues/021.html",
+      "cover": "issues/covers/021.jpg",
+      "driveFileId": "1lVcdasQ1LYCPjBzntDEApSpkhtQvBFfW",
+      "driveModifiedTime": "2026-12-19T22:53:27.766Z",
+      "sizeBytes": 510745,
+      "title": "가장 정확한 지도는 쓸모없다: 의도적 왜곡과 ‘위상 지도’의 설계",
+      "shortTitle": "의도적 왜곡과 위상 지도 설계",
+      "deck": "지도와 보고서는 현실의 모든 세부 사항과 실제 비율을 빠짐없이 담을수록 훌륭하다는 믿음은 정보 디자인의 가장 큰 함정입니다. 1933년 런던 지하철 노선도의 혁명과 통계 모델링 철학을 통해, 거짓과 생략이 어떻게 길을 찾아주는지 살펴봅니다.",
+      "pullQuote": "“모든 모델은 틀렸다. 하지만 무엇을 버릴지 알고 틀린 모델만이 우리를 목적지로 데려다준다.”",
+      "sections": [
+        "지리적 ‘정확성’을 버리자 왜 75만 명이 환호했을까",
+        "다섯 가지 렌즈로 비틀어 본 ‘거짓말하는 지도의 힘’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 인문학·학술 사례와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "지도학 · 정보디자인 · 모델링 철학",
+      "fields": [
+        "지도학",
+        "정보디자인",
+        "모델링 철학"
+      ],
+      "conventionalWisdom": "지도, 기획서, 대시보드는 현실의 실제 비율과 모든 데이터를 100% 정확히 담아낼수록 신뢰할 수 있다.",
+      "twistIdea": "가장 정확한 지도는 쓸모없다: 지리적 비율과 세부를 과감히 왜곡해 연결 관계(위상)만 남기는 '의도적 왜곡과 위상 지도 설계'가 복잡한 현실에서 즉각적인 행동을 가능하게 한다.",
+      "freshPoint": "지형적 정확성(사실의 나열)과 기능적 정확성(행동에 필요한 관계의 보존)을 분리하고, 19세기 문학 우화(루이스 캐럴)·일반의미론(코르집스키)·런던 지하철 회로도(해리 벡)·통계 모델링 격언(조지 박스)을 '유용한 왜곡의 설계'라는 단일 프레임으로 통합함.",
+      "sources": "1) 해리 벡(Harry Beck, 1931/1933) 런던 지하철 위상 노선도 — https://tfl.gov.uk/corporate/about-tfl/culture-and-heritage/art-and-design/harry-becks-tube-map / https://en.wikipedia.org/wiki/Harry_Beck | 2) 루이스 캐럴(Lewis Carroll, 1893) 『실비와 브루노 완결편』 1:1 축척 지도 우화 — https://people.duke.edu/~ng46/topics/lewis-carroll.htm / https://www.esri.com/about/newsroom/insider/thinking-outside-the-map | 3) 알프레드 코르집스키(Alfred Korzybski, 1931/1933) 『과학과 제정신』 \"지도는 영토가 아니다\" — https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/map-is-not-the-territory/CAF6DFEABBCCBC5CDF17C5D2B4419BE0 | 4) 조지 E. P. 박스(George E. P. Box, 1976/1987) \"모든 모델은 틀렸지만 일부는 유용하다\" — https://www-sop.inria.fr/members/Ian.Jermyn/philosophy/writings/Boxonmaths.pdf / https://blogs.sas.com/content/iml/2025/04/02/all-models-are-wrong.html",
+      "differentiation": "모델의 한계를 조심하라는 수동적 경고를 넘어 '어떤 차원을 의도적으로 왜곡·생략해야 결정이 빨라지는가'를 능동적으로 설계하는 4단계 위상 지도 제작법과 AI·보고서 시대의 '생략 명세서' 프로토콜로 전환함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F6F7F5",
+        "ink": "#14191F",
+        "ink2": "#26303A",
+        "mute": "#4B5563",
+        "accent": "#C81E1E",
+        "accent2": "#1D4ED8",
+        "bandBg": "#111827",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "020",
       "number": "020",
