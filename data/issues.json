@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-20T08:18:24+09:00",
+  "updatedAt": "2026-12-21T08:18:10+09:00",
   "issues": [
+    {
+      "id": "022",
+      "number": "022",
+      "date": "2026-12-21",
+      "filename": "022_2026-12-21_생태적-면역-설계-매거진.html",
+      "path": "issues/022.html",
+      "cover": "issues/covers/022.jpg",
+      "driveFileId": "1JgUnOkX9eInmrajzslINu11mGyeEwS-L",
+      "driveModifiedTime": "2026-12-20T22:49:23.587Z",
+      "sizeBytes": 401263,
+      "title": "너무 깨끗해서 병이 난다: ‘오래된 친구’와 공존하는 생태적 면역 설계",
+      "shortTitle": "생태적 면역 설계",
+      "deck": "세균을 99.9% 없애는 무균실이 우리를 지켜줄 것이라는 믿음은 도시화된 현대 사회의 알레르기와 만성 염증 폭증을 설명하지 못합니다. 진화 면역학의 ‘오래된 친구 가설’과 핀란드 숲 바닥 실험을 통해, 진짜 건강한 위생의 기준을 다시 세웁니다.",
+      "pullQuote": "“건강한 몸은 외부 침입자를 모두 막아낸 무균 요새가 아니라, 수조 마리의 오래된 친구가 질서를 지키는 정원이다.”",
+      "sections": [
+        "살균제가 치운 자리에 왜 알레르기가 들어섰을까",
+        "다섯 가지 렌즈로 비틀어 본 ‘청결의 역설’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "면역학 · 미생물 생태학 · 보건 철학",
+      "fields": [
+        "면역학",
+        "미생물 생태학",
+        "보건 철학"
+      ],
+      "conventionalWisdom": "세균과 흙, 미생물을 99.9% 살균해 완벽한 무균 환경에서 살수록 알레르기와 질병 없이 가장 건강하다.",
+      "twistIdea": "너무 깨끗해서 병이 난다: 무균 환경은 면역계의 훈련 교관을 쫓아내며, 자연의 공생 미생물('오래된 친구')과 공존하는 생태적 면역 설계가 알레르기와 만성 염증을 줄인다.",
+      "freshPoint": "'깨끗함 vs. 더러움'의 이분법을 넘어 위험한 병원균은 차단하되 유익한 환경 미생물은 적극 초대하는 '표적 위생' 철학을 제시하고, 인간의 몸을 무균 요새가 아닌 생태계(Holobiont)로 재정의함.",
+      "sources": "- 데이비드 스트라찬(1989), 위생 가설(Hay fever, hygiene, and household size, BMJ) (https://pubmed.ncbi.nlm.nih.gov/2513902/)\n- 그레이엄 룩(2003, 2013, 2023), 오래된 친구 가설(Old Friends Hypothesis, PNAS / PMC) (https://www.pnas.org/doi/10.1073/pnas.1313731110 / https://pmc.ncbi.nlm.nih.gov/articles/PMC10524266/)\n- 마르야 로슬룬드 외(2020), 핀란드 어린이집 숲 바닥 생물다양성 개입 실험(Science Advances) (https://pmc.ncbi.nlm.nih.gov/articles/PMC7556828/)\n- 마틴 블레이저(2014), 사라진 미생물(Missing Microbes) (https://pmc.ncbi.nlm.nih.gov/articles/PMC4668822/)",
+      "differentiation": "위생 가설을 '비위생 찬양'으로 오해하는 오류를 교정해 표적 위생과 생물다양성 회복을 분리 설계하고, 아동기·도시 정책 논의를 현대 성인이 도심 아파트에서 바로 실행하는 '오래된 친구 초대 4단계 리추얼'로 번역함.",
+      "readingMinutes": 10,
+      "palette": {
+        "paper": "#F3F5F2",
+        "ink": "#121714",
+        "ink2": "#222C26",
+        "mute": "#45524A",
+        "accent": "#15803D",
+        "accent2": "#C2410C",
+        "bandBg": "#111C16",
+        "bandInk": "#F5F7F5"
+      }
+    },
     {
       "id": "021",
       "number": "021",
