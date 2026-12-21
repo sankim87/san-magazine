@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-21T08:18:10+09:00",
+  "updatedAt": "2026-12-22T08:18:10+09:00",
   "issues": [
+    {
+      "id": "023",
+      "number": "023",
+      "date": "2026-12-22",
+      "filename": "023_2026-12-22_공간-인지-설계-매거진.html",
+      "path": "issues/023.html",
+      "cover": "issues/covers/023.jpg",
+      "driveFileId": "1FWY5-YX2hzqxFEklMqC5ofF6Po816SwI",
+      "driveModifiedTime": "2026-12-21T22:57:07.125Z",
+      "sizeBytes": 361641,
+      "title": "천장 높이가 생각의 크기를 바꾼다: 뇌 밖에서 사고하는 ‘공간 인지 설계’",
+      "shortTitle": "공간 인지 설계",
+      "deck": "우리는 흔히 생각이 두개골 안에서만 일어나는 순수한 정신 활동이라고 믿습니다. 하지만 건축심리학과 체화된 인지과학은 고작 61cm의 천장 높이 차이와 몇 분의 걸음만으로도 뇌의 처리 회로가 완전히 달라진다는 사실을 밝혀냈습니다.",
+      "pullQuote": "“우리는 건물을 짓지만, 그 다음부터는 건물이 우리를 짓는다.” — 윈스턴 처칠(1943)",
+      "sections": [
+        "고작 61cm의 천장과 10분의 걸음이 사고 회로를 바꾼다",
+        "다섯 가지 렌즈로 비틀어 본 ‘공간이 생각하는 방식’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 인문학·인지과학 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "건축심리학 · 체화된 인지과학 · 공간 철학",
+      "fields": [
+        "건축심리학",
+        "체화된 인지과학",
+        "공간 철학"
+      ],
+      "conventionalWisdom": "사고는 오직 머리(뇌) 안에서만 일어나는 추상적 활동이므로, 같은 책상에 오래 앉아 집중할수록 기획과 정밀 작업 모두 잘 풀린다.",
+      "twistIdea": "천장 높이가 생각의 크기를 바꾼다: 마음은 두개골 밖의 공간·자세·도구까지 확장되므로, 발산할 땐 높은 천장과 걷기로, 정밀 마감할 땐 낮은 천장과 책상으로 '공간을 스위칭'해야 한다.",
+      "freshPoint": "'뇌 안의 지능'에서 '공간-신체 결합 지능'으로 프레임을 전환하고, 단일 만능 책상 신화를 깨뜨리며 61cm 천장 높이 차이(대성당 효과)와 10분 보행(+60% 창의성)을 과제별 인지 기어로 재정의함.",
+      "sources": "- 조앤 마이어스-레비 & 루이 주(2007), 대성당 효과(천장 높이와 인지 처리 유형, JCR) (https://www.researchgate.net/publication/23547371_The_Influence_of_Ceiling_Height_The_Effect_of_Priming_on_the_Type_of_Processing_That_People_Use / https://en.wikipedia.org/wiki/Cathedral_effect)\n- 앤디 클라크 & 데이비드 차머스(1998), 확장된 마음(The Extended Mind, Analysis) (https://academic.oup.com/analysis/article/58/1/7/153111)\n- 마릴리 오페초 & 대니얼 슈워츠(2014), 보행과 창의적 사고(+60%, Stanford / JEP: LMC) (https://pubmed.ncbi.nlm.nih.gov/24749966/ / https://aaalab.stanford.edu/assets/papers/2014/Give_your_ideas_some_legs.pdf)\n- 윈스턴 처칠(1943), 영국 하원 재건 연설(\"우리는 건물을 짓고, 건물이 우리를 짓는다\") (https://www.parliament.uk/about/living-heritage/building/palace/architecture/palacestructure/churchill/)",
+      "differentiation": "대성당 효과를 단순 인테리어 취향이 아닌 '발산(높은 층고·보행) vs. 수렴(낮은 천장·착석)' 스위칭 운영법으로 번역하고, 작은 노트북 화면에 갇힌 '확장된 마음'의 물리적 작업기억을 복원하는 4단계 프로토콜로 구체화함.",
+      "readingMinutes": 10,
+      "palette": {
+        "paper": "#F6F4EF",
+        "ink": "#1A1815",
+        "ink2": "#2E2A24",
+        "mute": "#57524A",
+        "accent": "#1D4ED8",
+        "accent2": "#B45309",
+        "bandBg": "#111827",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "022",
       "number": "022",
