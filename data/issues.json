@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-22T08:18:10+09:00",
+  "updatedAt": "2026-12-23T08:18:09+09:00",
   "issues": [
+    {
+      "id": "024",
+      "number": "024",
+      "date": "2026-12-23",
+      "filename": "024_2026-12-23_침묵의-증거와-부재의-설계-매거진.html",
+      "path": "issues/024.html",
+      "cover": "issues/covers/024.jpg",
+      "driveFileId": "1X0vvX3_JjWcUa8JE2rvxAGf7ph0bWwKf",
+      "driveModifiedTime": "2026-12-22T22:39:58.673Z",
+      "sizeBytes": 407629,
+      "title": "성공자의 기록이 아니라 ‘없는 구멍’에 방탄판을 붙여라: 침묵의 증거 설계",
+      "shortTitle": "침묵의 증거와 부재의 설계",
+      "deck": "성공한 기업과 인물의 공통점을 모방하면 답이 보일 것이라는 믿음은 통계학에서 가장 치명적인 함정입니다. 1943년 폭격기 장갑 분석에서 고대 그리스의 난파선 우화까지, 눈에 보이지 않는 탈락자들의 ‘침묵의 증거’를 읽는 법을 탐구합니다.",
+      "pullQuote": "“데이터가 말해주는 것보다 더 중요한 것은, 애초에 그 표에 이름을 올리지 못한 채 사라진 데이터가 무엇인가이다.”",
+      "sections": [
+        "살아남은 표본만 모을수록 왜 판단이 정반대로 뒤집히는가",
+        "다섯 가지 렌즈로 비틀어 본 ‘성공 사례 모방’의 함정",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 인문학·통계학 사례와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "수리통계학 · 고전 철학 · 경영 의사결정학",
+      "fields": [
+        "수리통계학",
+        "고전 철학",
+        "경영 의사결정학"
+      ],
+      "conventionalWisdom": "성공한 기업·인물·사례의 공통점을 꼼꼼히 분석해 따라 하면 실패를 피하고 성공 확률을 높일 수 있다.",
+      "twistIdea": "성공자의 기록이 아니라 '없는 구멍'에 방탄판을 붙여라: 생존 표본만 보면 정반대의 곳에 자원을 낭비하게 되며, 통계에서 사라진 '침묵의 증거(부재)'를 역추적할 때 치명적 급소가 드러난다.",
+      "freshPoint": "'있는 데이터 수집'에서 '누락된 분모(사라진 표본) 복원'으로 의사결정 프레임을 전환하고, 기원전 5세기 디아고라스 우화·1620년 베이컨의 인식론·1943년 왈드의 폭격기 방정식을 AI 시대의 '디지털 생존자 편향'까지 하나의 맥락으로 관통시킴.",
+      "sources": "- 디아고라스 & 프랜시스 베이컨(BC 5C · 1620), 신기관 잠언 46 (https://wist.info/bacon-francis/34400/ / https://users.manchester.edu/Facstaff/SSNaragon/Online/texts/318/Bacon,%20Aphorisms.pdf)\n- 에이브러햄 왈드(1943), 생존 기체 손상 기반 취약성 추정(SRG / CRC 432) (https://www.plover.com/~mjd/pictures/blog/misc/survivorship-bias/A_Reprint_Plane_Vulnerability.pdf / https://jhanley.biostat.mcgill.ca/bios601/CandH-ch0102/WaldAircraft.pdf)\n- 예르케르 덴렐(2003), 대리 학습과 실패의 과소표집(Organization Science) (https://pubsonline.informs.org/doi/10.1287/orsc.14.2.227.15164 / https://www.gsb.stanford.edu/faculty-research/publications/vicarious-learning-undersampling-failure-myths-management)",
+      "differentiation": "생존자 편향을 조심하라는 사후적 경고를 넘어, 기획·투자·자기계발 전 '분모 복원 + 동일 전략 실패 쌍둥이 3건 수집 + 침묵 이탈자 방어 + AI 사후 부검 역질문'으로 구성된 4단계 부재 감사(Absence Audit) 프로토콜로 구체화함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#EFF3F7",
+        "ink": "#102A43",
+        "ink2": "#243B53",
+        "mute": "#486581",
+        "accent": "#C81E1E",
+        "accent2": "#1D4ED8",
+        "bandBg": "#0B192C",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "023",
       "number": "023",
