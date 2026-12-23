@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-23T08:18:09+09:00",
+  "updatedAt": "2026-12-24T08:18:09+09:00",
   "issues": [
+    {
+      "id": "025",
+      "number": "025",
+      "date": "2026-12-24",
+      "filename": "025_2026-12-24_호모-루덴스와-무목적-놀이-매거진.html",
+      "path": "issues/025.html",
+      "cover": "issues/covers/025.jpg",
+      "driveFileId": "1iDvDhMR8exqMQyeFlqKsnGkjRGPgSr4b",
+      "driveModifiedTime": "2026-12-23T22:35:20.582Z",
+      "sizeBytes": 400663,
+      "title": "놀이는 시간 낭비가 아니다: 문명과 뇌의 R&D 랩, ‘무목적 놀이’의 설계",
+      "shortTitle": "호모 루덴스와 무목적 놀이",
+      "deck": "어른이 될수록 놀이는 일을 끝낸 뒤의 사치이자 철없는 낭비로 밀려납니다. 하지만 문화사와 진화신경과학은 정반대를 가리킵니다. 생존의 압박을 잠시 끈 ‘무목적 놀이’야말로 인류가 법과 예술을 발명하고, 뇌가 예측 불가능한 위기에 대비하는 가장 정교한 연구소입니다.",
+      "pullQuote": "“진지한 목표는 이미 지도에 그려진 산을 빠르게 오르게 하지만, 무목적 놀이는 아예 새로운 대륙을 발견하게 한다.”",
+      "sections": [
+        "왜 ‘목적을 버린 실험’이 가장 큰 실용적 돌파구를 낳을까",
+        "다섯 가지 렌즈로 비틀어 본 ‘놀이의 지능’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 인문학·과학 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "문화사 · 진화신경과학 · 놀이 철학",
+      "fields": [
+        "문화사",
+        "진화신경과학",
+        "놀이 철학"
+      ],
+      "conventionalWisdom": "놀이는 목적 없는 시간 낭비다. 명확한 목표와 실용적 성과를 겨냥한 진지한 일과 훈련만이 성장을 만든다.",
+      "twistIdea": "놀이는 시간 낭비가 아니다: 실패 비용이 0인 '매직 서클' 안에서 목적 없이 장난치는 '무목적 놀이(호모 루덴스)'가 문명과 뇌의 가장 정교한 R&D 랩이자 돌파구의 원천이다.",
+      "freshPoint": "'효용의 역설'(당장 쓸모를 강박할수록 큰 쓸모가 막힘)을 하위징아의 문화사·포유류 놀이 진화생물학·파인만의 흔들리는 접시 일화로 관통시키고, 취미마저 수익화·스펙화하는 현대의 '자기계발형 취미'를 날카롭게 진단함.",
+      "sources": "- 요한 하위징아(1938), 호모 루덴스 및 매직 서클 (https://en.wikipedia.org/wiki/Homo_Ludens / https://commons.princeton.edu/eng574-s23/wp-content/uploads/sites/348/2023/04/Huizinga_Homo-Ludens_Play-as-a-Cultural-Phenomenon.pdf)\n- 슈핀카, 뉴베리 & 베코프(2001), 포유류의 놀이: 예기치 못한 상황 훈련 (https://pubmed.ncbi.nlm.nih.gov/11409050/)\n- 야크 판크셉 & 스튜어트 브라운(1998–2009), 놀이의 신경과학 (https://nifplay.org/science/science-of-play)\n- 리처드 파인만(1946·1965), 코넬 식당의 흔들리는 접시와 노벨물리학상 (https://www.siam.org/publications/siam-news/articles/feynman-s-flying-saucer-explained/)",
+      "differentiation": "놀이를 아동 발달이나 외적 보상 기반 게이미피케이션에서 분리해, SNS 공개와 수익화를 완전히 차단한 성인의 '주간 90분 비공개 매직 서클 4단계 프로토콜'로 번역함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F8F6F1",
+        "ink": "#1C1917",
+        "ink2": "#2E2925",
+        "mute": "#57534E",
+        "accent": "#0369A1",
+        "accent2": "#C2410C",
+        "bandBg": "#1A1625",
+        "bandInk": "#F8F6F1"
+      }
+    },
     {
       "id": "024",
       "number": "024",
