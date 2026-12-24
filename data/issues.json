@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-24T08:18:09+09:00",
+  "updatedAt": "2026-12-25T08:18:09+09:00",
   "issues": [
+    {
+      "id": "026",
+      "number": "026",
+      "date": "2026-12-25",
+      "filename": "026_2026-12-25_정착의-덫과-유목적-설계-매거진.html",
+      "path": "issues/026.html",
+      "cover": "issues/covers/026.jpg",
+      "driveFileId": "1_iSRZa-_WI5xdvciyUv2ZIKi_wdgqaMV",
+      "driveModifiedTime": "2026-12-24T22:47:53.715Z",
+      "sizeBytes": 360716,
+      "title": "인간이 밀을 길들인 게 아니다, 밀이 인간을 길들였다: 정착의 덫과 유목적 설계",
+      "shortTitle": "정착의 덫과 유목적 설계",
+      "deck": "수렵채집에서 농경·정착으로의 전환이 인류에게 풍요와 여유를 안겨주었다는 교과서적 통념은 고고학의 뼈 기록과 인류학 조사 앞에서 흔들립니다. 편의와 안정이 우리를 한 자리에 묶어두는 ‘가축화의 덫’을 해체하고, 현대판 밀밭에서 자유도를 되찾는 법을 살핍니다.",
+      "pullQuote": "“당신이 어떤 물건이나 플랫폼을 소유하는 순간, 그것도 당신의 시간과 이동의 자유를 소유하기 시작한다.”",
+      "sections": [
+        "풍요를 약속한 정착이 왜 노동과 질병을 늘렸을까",
+        "다섯 가지 렌즈로 비틀어 본 ‘정착의 덫’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 인류학·고고학 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "농업사 · 정치인류학 · 문명사",
+      "fields": [
+        "농업사",
+        "정치인류학",
+        "문명사"
+      ],
+      "conventionalWisdom": "농경과 정착은 굶주린 수렵채집 인류가 더 적은 노동으로 풍요롭고 건강한 삶을 얻은 위대한 진보였다.",
+      "twistIdea": "인간이 밀을 길들인 게 아니다, 밀이 인간을 길들였다: '정착의 덫(가축화 루프)'을 깨고 경량 자산·열린 포맷·퇴장 통로로 이동 가능성을 확보하는 '유목적 설계'가 진정한 자유와 풍요를 되찾는다.",
+      "freshPoint": "'진보 신화'의 주체를 인간에서 식물로 뒤집고, 1만 년 전 신석기 곡물 농경·초기 국가의 통제 구조를 현대의 고정비·폐쇄형 구독·클라우드 플랫폼 종속(Lock-in)과 하나의 프레임으로 관통시킴.",
+      "sources": "Marshall Sahlins (1968/1972) \"The Original Affluent Society\" (https://www.uvm.edu/~jdericks/EE/Sahlins-Original_Affluent_Society.pdf), Jared Diamond (1987) \"The Worst Mistake in the History of the Human Race\" (https://web.cs.ucdavis.edu/~rogaway/classes/188/materials/Diamond-TheWorstMistakeInTheHistoryOfTheHumanRace.pdf), Clark Spencer Larsen (1995) \"Biological Changes in Human Populations with Agriculture\" (https://www.annualreviews.org/content/journals/10.1146/annurev.an.24.100195.001153), James C. Scott (2017) \"Against the Grain: A Deep History of the Earliest States\" (https://en.wikipedia.org/wiki/Against_the_Grain:_A_Deep_History_of_the_Earliest_States)",
+      "differentiation": "원시 시대 낭만화가 아닌 '다원적 자원·낮은 전환 비용·즉각적 이동 가능성'이라는 이동성 아키텍처만 추출해, 고정비·디지털 락인·단일 경력을 점검하는 '유목적 설계 4단계 프로토콜'로 번역함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F6F3EC",
+        "ink": "#1B1916",
+        "ink2": "#2E2A25",
+        "mute": "#57524A",
+        "accent": "#B45309",
+        "accent2": "#2F5233",
+        "bandBg": "#181612",
+        "bandInk": "#F8F5EE"
+      }
+    },
     {
       "id": "025",
       "number": "025",
