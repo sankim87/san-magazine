@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-25T08:18:09+09:00",
+  "updatedAt": "2026-12-26T08:18:18+09:00",
   "issues": [
+    {
+      "id": "027",
+      "number": "027",
+      "date": "2026-12-26",
+      "filename": "027_2026-12-26_자가치유-불순물과-잠재-반응성-매거진.html",
+      "path": "issues/027.html",
+      "cover": "issues/covers/027.jpg",
+      "driveFileId": "1MGXKftRz4ixNstu0yc3hjr1Og5eNx-kY",
+      "driveModifiedTime": "2026-12-25T22:46:26.518Z",
+      "sizeBytes": 344046,
+      "title": "불순물을 남겨둔 로마 콘크리트가 2,000년을 버텼다: ‘자가치유 불순물’의 설계",
+      "shortTitle": "자가치유 불순물과 잠재 반응성",
+      "deck": "순도 100%로 균질하게 정제할수록 더 튼튼하고 오래간다는 현대 재료공학과 조직 관리의 상식은 판테온 앞에서 무너집니다. 수십 년간 ‘덜 섞인 불량 덩어리’로 오해받던 고대 로마의 석회 알갱이가 어떻게 균열을 스스로 메우는 잠재적 치유 엔진이 되었는지 탐구합니다.",
+      "pullQuote": "“완성 시점에 화학 반응이 끝나버린 구조물은 늙어갈 뿐이지만, 미완의 재료를 품은 구조물은 상처를 입을수록 진화한다.”",
+      "sections": [
+        "수십 년간 ‘불량품’ 취급받던 하얀 알갱이의 반전",
+        "다섯 가지 렌즈로 비틀어 본 ‘불순물의 영속성’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 재료공학·고고학 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "재료공학 · 고고학 · 지속가능성 철학",
+      "fields": [
+        "재료공학",
+        "고고학",
+        "지속가능성 철학"
+      ],
+      "conventionalWisdom": "재료를 불순물 없이 100% 균질하게 정제하고 화학적으로 완전히 고정(비활성화)해야 가장 튼튼하고 오래간다.",
+      "twistIdea": "불순물을 남겨둔 로마 콘크리트가 2,000년을 버텼다: 내부에 미반응 석회 알갱이 같은 '자가치유 불순물(잠재 반응성)'을 남겨둘 때 위기(균열·빗물)를 만날수록 스스로 강해진다.",
+      "freshPoint": "'불순물 = 결함'이라는 산업화 순수성 신화를 뒤집어, 덜 섞인 석회 덩어리를 2,000년 뒤 균열을 대비한 '시간 지연형 치료제'로 재해석하고, 파괴 요인(물·스트레스)을 치유의 방아쇠로 역이용하는 설계 원리를 제시함.",
+      "sources": "애드미르 마식 외(MIT, 2023), 고온 혼합과 로마 콘크리트 석회 알갱이 자가치유 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9821858/ / https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106) | 마리 잭슨 외(유타대, 2017), 로마 항만 콘크리트 해수-화산재 필립사이트·토버모라이트 광물 강화 (https://pubs.geoscienceworld.org/msa/ammin/article/102/7/1435/353606/Phillipsite-and-Al-tobermorite-mineral-cements) | 헹크 용커스(TU Delft, 2010–2023), 휴면 박테리아 포자 기반 자가치유 바이오 콘크리트 (https://research.tudelft.nl/files/116911153/document.pdf / https://www.tudelft.nl/en/innovation-impact/pioneering-tech/articles/the-enormous-potential-of-self-healing-bio-concrete)",
+      "differentiation": "고대 로마 건축의 신비를 '비활성 순도 vs. 잠재 반응성'이라는 보편적 시스템 철학으로 추상화하고, 100% 가동률·자동화 시대에 팀과 개인 일정 내부에 '휴면 치유 캡슐(이질적 예비 역량 10%)'을 심어두는 4단계 설계법으로 번역함.",
+      "readingMinutes": 10,
+      "palette": {
+        "paper": "#F3F4F2",
+        "ink": "#18191B",
+        "ink2": "#2A2C30",
+        "mute": "#4F5359",
+        "accent": "#B45309",
+        "accent2": "#1E40AF",
+        "bandBg": "#131720",
+        "bandInk": "#F5F6F4"
+      }
+    },
     {
       "id": "026",
       "number": "026",
