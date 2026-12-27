@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-27T08:18:10+09:00",
+  "updatedAt": "2026-12-28T08:18:11+09:00",
   "issues": [
+    {
+      "id": "029",
+      "number": "029",
+      "date": "2026-12-28",
+      "filename": "029_2026-12-28_율리시스의-계약과-사전-구속-매거진.html",
+      "path": "issues/029.html",
+      "cover": "issues/covers/029.jpg",
+      "driveFileId": "1_DBzA27MjYqfTEZxZ7tSP-gl39-XVmIx",
+      "driveModifiedTime": "2026-12-27T22:58:46.318Z",
+      "sizeBytes": 367550,
+      "title": "퇴로를 스스로 끊어야 이긴다: 미래의 나로부터 나를 지키는 ‘율리시스의 계약’",
+      "shortTitle": "율리시스의 계약과 사전 구속",
+      "deck": "언제든 마음을 바꿀 수 있는 완전한 자유는 뜻밖에도 의지력을 고갈시키고 협상력을 약화시킵니다. 호메로스의 서사시에서 노벨 경제학상 게임이론, 필리핀 저축 실험까지 이어지는 ‘전략적 사전 구속(Precommitment)’의 역설을 살핍니다.",
+      "pullQuote": "“진정한 자기 통제는 유혹 앞에서 이를 악물고 버티는 힘이 아니라, 유혹이 오기 전에 미리 배의 키를 묶어두는 지혜다.”",
+      "sections": [
+        "금리를 1%도 안 올렸는데 저축액이 81% 급증한 비밀",
+        "다섯 가지 렌즈로 비틀어 본 ‘스스로 묶는 자유’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "게임이론 · 고전철학 · 행동경제학",
+      "fields": [
+        "게임이론",
+        "고전철학",
+        "행동경제학"
+      ],
+      "conventionalWisdom": "선택의 자유를 최대한 열어두고 언제든 물러설 퇴로를 남겨두어야 가장 합리적이고 유리하다.",
+      "twistIdea": "퇴로를 스스로 끊어야 이긴다: 미래의 유혹과 상대의 압박을 이기기 위해 이성적일 때 미리 퇴로를 잠그는 '율리시스의 계약(전략적 사전 구속)'이 실행력과 협상력을 극대화한다.",
+      "freshPoint": "현재의 나와 미래의 나를 이해관계가 충돌하는 두 플레이어로 보고 자기 구속을 억압이 아닌 '장기적 자유를 지키는 자발적 헌법'으로 재정의하며, 호메로스·셸링·엘스터·필리핀 저축 실험(+81%)을 단일 프레임으로 관통시킴.",
+      "sources": "- 토머스 셸링(1960, 1966), 갈등의 전략과 다리 불태우기 (https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2005.pdf / https://www.aeaweb.org/conference/2019/preliminary/paper/bRa3e7A3)\n- 욘 엘스터(1979, 2000), 율리시스와 세이렌 및 헌법적 사전 구속 (https://assets.cambridge.org/97805212/69841/frontmatter/9780521269841_frontmatter.pdf)\n- 아슈라프, 칼란 & 인(2006), 돛대에 오디세우스 묶기: 필리핀 SEED 구속 저축 실험(+81%) (https://academic.oup.com/qje/article-abstract/121/2/635/1884028 / https://navaashraf.com/wp-content/uploads/2016/07/tyingodysseus_qje.pdf)",
+      "differentiation": "내부 의지력(엘스터)과 외부 협상력(셸링)을 '번복 비용 설계'로 통합하고, 영구 배수진의 경직성 위험을 피하기 위해 30일 일몰 조항과 제3자 비상 해제 열쇠를 결합한 '스마트 도개교 4단계 프로토콜'로 번역함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F5F4F0",
+        "ink": "#141820",
+        "ink2": "#242B38",
+        "mute": "#4B5563",
+        "accent": "#1D4ED8",
+        "accent2": "#B45309",
+        "bandBg": "#0F172A",
+        "bandInk": "#F8FAFC"
+      }
+    },
     {
       "id": "028",
       "number": "028",
