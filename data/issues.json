@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-28T08:18:11+09:00",
+  "updatedAt": "2026-12-29T08:18:38+09:00",
   "issues": [
+    {
+      "id": "030",
+      "number": "030",
+      "date": "2026-12-29",
+      "filename": "030_2026-12-29_참여적-불일치와-마이크로타이밍-매거진.html",
+      "path": "issues/030.html",
+      "cover": "issues/covers/030.jpg",
+      "driveFileId": "1m7TBYYfE4xCnKljRfTzLWxV95_9UhaHe",
+      "driveModifiedTime": "2026-12-28T23:09:47.649Z",
+      "sizeBytes": 240704,
+      "title": "기계처럼 정확한 박자는 죽은 소리다: 몸을 흔드는 ‘참여적 불일치’와 마이크로타이밍",
+      "shortTitle": "참여적 불일치와 마이크로타이밍",
+      "deck": "0.001초의 오차도 없이 메트로놈에 맞춘 연주가 가장 완벽할 것이라는 믿음은 음향신경과학 앞에서 무너집니다. 음악인류학과 물리학이 밝혀낸 ‘미세한 어긋남(마이크로타이밍)’이 어떻게 소리에 숨결을 불어넣고 사람의 몸을 움직이게 하는지 살핍니다.",
+      "pullQuote": "“음악이 사람을 끌어들이려면 약간 박자가 어긋나고(out of time) 약간 음정이 벗어나야(out of tune) 한다. 그 미세한 틈이 청중이 들어올 자리다.”",
+      "sections": [
+        "왜 완벽한 메트로놈보다 ‘살짝 밀린 박자’에 고개가 끄덕여질까",
+        "다섯 가지 렌즈로 비틀어 본 ‘어긋남의 리듬’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "음악인류학 · 음향신경과학 · 리듬 미학",
+      "fields": [
+        "음악인류학",
+        "음향신경과학",
+        "리듬 미학"
+      ],
+      "conventionalWisdom": "기계처럼 정확한 박자와 오차 없는 정렬(퀀타이즈)로 다듬을수록 완성도 높고 듣기 좋은 음악과 리듬이 된다.",
+      "twistIdea": "기계처럼 정확한 박자는 죽은 소리다: 격자에서 미세하게 벗어난 '참여적 불일치(마이크로타이밍)'와 적정 싱코페이션이 뇌의 예측 참여를 깨워 그루브와 생동감을 만든다.",
+      "freshPoint": "'오차 = 실력 부족'이라는 통념을 '청중이 들어올 참여의 초대장'으로 전복하고, 오토튠·AI 퀀타이즈 시대의 인간적 매력을 음악인류학(카일)·통계물리학(헤니히)·음향신경과학(비텍)·힙합 비트메이킹(J 딜라)으로 통합함.",
+      "sources": "Charles Keil(1987) Participatory Discrepancies (https://www.negrophonic.com/pdfs/Keil_Participatory%20Discrepancies_CA_1987.pdf), Holger Hennig et al.(2011) PLOS ONE LRC 리듬 요동 (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0026457), Maria Witek et al.(2014) PLOS ONE 싱코페이션과 그루브 쾌감 역U자 곡선 (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094446), Dan Charnas / J Dilla(2022) Dilla Time 마이크로타이밍 (https://note.com/jolen_collective/n/nae68f3c4b2fa?hl=en)",
+      "differentiation": "재즈·힙합 드럼 이론에 머물렀던 마이크로타이밍을 글쓰기·발표·AI 초안 편집에 바로 적용하는 '기준선(킥) 고정 + 핵심 한 파트(스네어) 미세 변주' 4단계 디퀀타이즈 프로토콜로 번역함.",
+      "readingMinutes": 10,
+      "palette": {
+        "paper": "#F5F3EE",
+        "ink": "#171614",
+        "ink2": "#2C2925",
+        "mute": "#57524B",
+        "accent": "#B45309",
+        "accent2": "#9F1239",
+        "bandBg": "#161211",
+        "bandInk": "#F8F5F0"
+      }
+    },
     {
       "id": "029",
       "number": "029",
