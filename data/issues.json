@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-30T08:18:09+09:00",
+  "updatedAt": "2026-12-31T08:18:08+09:00",
   "issues": [
+    {
+      "id": "032",
+      "number": "032",
+      "date": "2026-12-31",
+      "filename": "032_2026-12-31_최속강하선과-가속-곡선-설계-매거진.html",
+      "path": "issues/032.html",
+      "cover": "issues/covers/032.jpg",
+      "driveFileId": "1C8B75BFGhoSeJ8r7_vK3B-d9K-0YqI8g",
+      "driveModifiedTime": "2026-12-30T22:36:32.512Z",
+      "sizeBytes": 161190,
+      "title": "직선은 가장 짧을 뿐, 가장 빠른 길이 아니다 Brachistochrone",
+      "shortTitle": "최속강하선과 가속 곡선 설계",
+      "deck": "",
+      "pullQuote": "",
+      "sections": [
+        "1696년 베르누이의 도전: 거리의 경제학을 무너뜨린 곡선",
+        "다섯 개의 창의적 렌즈로 비튼 ‘직선의 신화’",
+        "매질이 다르면 직선은 함정이다: 페르마의 굴절 전략",
+        "선행 학술 사례 비교 및 이번 호의 차별성"
+      ],
+      "fieldRaw": "물리학 · 수학 · 전략 철학",
+      "fields": [
+        "물리학",
+        "수학",
+        "전략 철학"
+      ],
+      "conventionalWisdom": "두 점 사이를 가장 빨리 잇는 길은 군더더기 없는 최단 거리(직선)이며, 초반에 아래로 돌아가거나 우회하는 것은 무조건 손해다.",
+      "twistIdea": "직선은 가장 짧을 뿐, 가장 빠른 길이 아니다: 출발 직후 과감히 아래로 떨어져 가속도를 얻는 '최속강하선(Brachistochrone·사이클로이드)'과 '최단 시간 굴절(페르마의 원리)'처럼, 초반에 가파른 기초·고속 구간을 먼저 타는 비선형 곡선이 최종 목적지에 가장 먼저 도착한다.",
+      "freshPoint": "목적지를 향해 일직선으로 긋는 계획표는 거리를 줄일 뿐 시간을 줄이지 못한다. 진짜 속도는 초반에 중력을 빌려 가속도를 확보하는 '곡률 설계'와 매질별 굴절에서 나온다.",
+      "sources": "요한 베르누이·뉴턴 등 5인(1696–1697, 최속강하선과 변분법, https://mathshistory.st-andrews.ac.uk/HistTopics/Brachistochrone/ , https://en.wikipedia.org/wiki/Brachistochrone_curve ), 피에르 드 페르마(1662, 최단 시간의 원리 및 인명구조원 비유, https://en.wikipedia.org/wiki/Fermat%27s_principle , https://www.bohrium.com/en/sciencepedia/feynman/keyword/principle_of_least_time ), 크리스티안 하위헌스(1659/1673, 등시곡선, https://galileo-unbound.blog/2018/09/20/huygens-tautochrone/ , https://en.wikipedia.org/wiki/Tautochrone_curve ), 김남욱(2022, 한국자동차공학회 오토저널, https://sites.google.com/view/mdlhyu/storage/autojournal_article )",
+      "differentiation": "물리·수학사의 고전적 일화로만 소비되던 최속강하선과 페르마의 원리를 '초반 급강하(가속도 선취)'와 '매질별 굴절(저항 구간 최소화)' 전략 프레임워크로 통합해, 현대인의 일직선 목표 관리와 균등 분배 계획표를 대체하는 4단계 실행 프로토콜로 번역함.",
+      "readingMinutes": 11,
+      "palette": {
+        "paper": "#F5F7FA",
+        "ink": "#0F172A",
+        "ink2": "#4A4A52",
+        "mute": "#71717A",
+        "accent": "#9A3412",
+        "accent2": "#E11D48",
+        "bandBg": "#1B1A1F",
+        "bandInk": "#F4F4F5"
+      }
+    },
     {
       "id": "031",
       "number": "031",
