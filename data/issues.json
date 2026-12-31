@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2026-12-31T08:18:08+09:00",
+  "updatedAt": "2027-01-01T08:18:09+09:00",
   "issues": [
+    {
+      "id": "033",
+      "number": "033",
+      "date": "2027-01-01",
+      "filename": "033_2027-01-01_거친-표면의-유체역학-매거진.html",
+      "path": "issues/033.html",
+      "cover": "issues/covers/033.jpg",
+      "driveFileId": "1R8EDUItG1RMTvOR15WLrqkftbjsV7dI2",
+      "driveModifiedTime": "2026-12-31T23:16:08.557Z",
+      "sizeBytes": 447532,
+      "title": "매끄러운 공은 절반밖에 못 날아간다: ‘거친 표면’의 유체역학",
+      "shortTitle": "거친 표면의 유체역학",
+      "deck": "표면을 반질반질하게 깎아낼수록 공기나 물의 저항이 줄어든다는 직관은 실제 유체 세계에서 자주 배신당합니다. 골프공의 딤플, 상어 피부의 미세 홈, 혹등고래 지느러미의 돌기를 관통하는 ‘경계층 설계’의 역설을 해부합니다.",
+      "pullQuote": "“완벽하게 매끄러운 표면은 아무도 붙잡지 못한다. 흐름을 끝까지 데려가는 것은 정밀하게 설계된 미세한 거칠기다.”",
+      "sections": [
+        "작은 마찰을 내주어야 큰 저항을 이기는 이유",
+        "다섯 가지 렌즈로 비틀어 본 ‘의도된 거칠기’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 과학·공학 사례와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "유체역학 · 생체모방 공학 · 디자인 철학",
+      "fields": [
+        "유체역학",
+        "생체모방 공학",
+        "디자인 철학"
+      ],
+      "conventionalWisdom": "표면이 매끈하고 흠집 없이 반질반질할수록 마찰과 저항이 줄어들어 더 빠르고 멀리 나아간다.",
+      "twistIdea": "매끄러운 공은 절반밖에 못 날아간다: 표면에 의도적인 홈(딤플·리블렛)과 돌기(결절)를 새겨 미세 난류를 일으키는 '거친 표면의 유체역학(경계층 설계)'이 오히려 저항을 절반으로 줄이고 양력을 끌어올린다.",
+      "freshPoint": "'마찰 = 손실'이라는 단일 등식을 해체해 피부 항력과 압력 항력을 구분하고, 골프공 딤플·상어 피부 리블렛(AeroSHARK)·혹등고래 지느러미 결절을 '작은 난류가 큰 소용돌이(박리)를 막는다'는 하나의 원리로 관통시킴.",
+      "sources": "루트비히 프란틀(Ludwig Prandtl, 1904) 경계층 이론 (https://jontallen.ece.illinois.edu/uploads/493/PDFs/PrandtlBoundLayer.05.pdf, https://www.mysimulator.uk/articles/boundary-layer/) / 윌리엄 테일러(William Taylor, 1905) 골프공 딤플 특허 및 COMSOL 분석 (https://www.comsol.com/blogs/why-do-golf-balls-have-dimples, https://golfballsshop.com/history-of-the-golf-ball) / 미클로소비치 & 피시(Miklosovic & Fish, 2004, Physics of Fluids) 혹등고래 지느러미 결절 연구 (https://pubs.aip.org/aip/pof/article/16/5/L39/458765/Leading-edge-tubercles-delay-stall-on-humpback) / 루프트한자 테크닉 AeroSHARK 상어 피부 리블렛(2022–2026) (https://www.lufthansa-technik.com/en/aeroshark, https://newsroom.lufthansagroup.com/en/flying-more-sustainably-with-shark-skin-lufthansa-group-tests-next-generation-aeroshark/)",
+      "differentiation": "물리적 표면 공학을 글쓰기·발표·UX·AI 콘텐츠의 이탈(박리) 진단 도구로 번역하고, 흐름 방향에 맞춘 미세 질감과 체크포인트를 배치하는 '경계층 딤플 설계 4단계 프로토콜'로 구체화함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F4F7F9",
+        "ink": "#0F1E2B",
+        "ink2": "#223546",
+        "mute": "#4A5F70",
+        "accent": "#0E7490",
+        "accent2": "#C2410C",
+        "bandBg": "#0B1924",
+        "bandInk": "#F5F9FB"
+      }
+    },
     {
       "id": "032",
       "number": "032",
