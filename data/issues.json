@@ -1,7 +1,50 @@
 {
   "magazineTitle": "상식 비틀기",
-  "updatedAt": "2027-01-01T08:18:09+09:00",
+  "updatedAt": "2027-01-02T08:18:11+09:00",
   "issues": [
+    {
+      "id": "034",
+      "number": "034",
+      "date": "2027-01-02",
+      "filename": "034_2027-01-02_자치-공유지-설계-매거진.html",
+      "path": "issues/034.html",
+      "cover": "issues/covers/034.jpg",
+      "driveFileId": "1sG7TIqYXXcUka4XvMeSBeYiq6M-K3o0-",
+      "driveModifiedTime": "2027-01-01T22:37:07.132Z",
+      "sizeBytes": 629034,
+      "title": "공유지는 비극이 아니다: 시장과 국가보다 오래 살아남은 ‘자치 공유지’의 설계",
+      "shortTitle": "자치 공유지 설계",
+      "deck": "모두가 함께 쓰는 자원은 필연적으로 고갈되므로 사유화하거나 중앙 권력이 통제해야 한다는 ‘공유지의 비극’은 60년간 경제학과 조직론의 불문율이었습니다. 노벨경제학상 수상자 엘리너 오스트롬이 밝혀낸 제3의 길, 당사자 자치의 원리를 살핍니다.",
+      "pullQuote": "“인간은 중앙에서 감시하지 않으면 남용만 일삼는 죄수가 아니다. 서로 얼굴을 보고 규칙을 짤 권한이 주어지면 가장 유능한 관리자가 된다.”",
+      "sections": [
+        "하딘이 놓친 결정적 차이: ‘무규칙 개방’과 ‘자치 공유지’",
+        "다섯 가지 렌즈로 비틀어 본 ‘함께 지키는 기술’",
+        "이 아이디어의 신선함은 어디서 오는가",
+        "선행 학술 연구와 이번 제안의 차별성"
+      ],
+      "fieldRaw": "제도경제학 · 정치철학 · 디지털 커먼즈",
+      "fields": [
+        "제도경제학",
+        "정치철학",
+        "디지털 커먼즈"
+      ],
+      "conventionalWisdom": "주인 없는 공유지는 이기적 남용으로 반드시 망한다('공유지의 비극'). 사유화하거나 강력한 중앙 관리자가 통제해야만 자원을 지킬 수 있다.",
+      "twistIdea": "공유지는 비극이 아니다: 파멸한 것은 공유지가 아니라 '규칙 없는 방치(Open Access)'였으며, 당사자들이 경계와 규칙을 직접 짜고 감시하는 '자치 공유지(Ostrom Commons)'가 시장과 국가보다 오래 살아남는다.",
+      "freshPoint": "60년간 지배해 온 '시장(사유화) vs. 국가(중앙 통제)'의 이분법을 해체하고, 500년 된 스위스 알프스 목초지·스페인 발렌시아 수리 공동체와 21세기 위키피디아·리눅스가 동일한 8가지 자치 유전자를 공유함을 연결함.",
+      "sources": "- 개릿 하딘(1968), 공유지의 비극 (https://math.uchicago.edu/~shmuel/Modeling/Hardin,%20Tragedy%20of%20the%20Commons.pdf)\n- 엘리너 오스트롬(1990, 2009), 공유의 비극을 넘어·노벨 강연 및 8가지 설계 원리 (https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf / https://drganghe.github.io/program-evaluation/stories/elinor-ostrom-and-case-studies.html)\n- 마크 스미스(2009) · HICSS(2008), 위키피디아·리눅스 디지털 커먼즈 거버넌스 (https://www.smrfoundation.org/2009/10/12/elinor-ostrom-wins-the-2009-nobel-prize-for-economics/ / https://fonetic.gitlab.io/digitalcommons.wiki/docs/ostroms_principles/)",
+      "differentiation": "어업·산림 같은 거시 공공정책에 머물렀던 오스트롬의 8원리를 팀 노션 위키·공용 드라이브·커뮤니티 운영에 바로 쓰는 '마이크로 공유지 자치 설계 4단계(경계·당사자 입법·점진적 피드백·5분 조정 창구)'로 번역함.",
+      "readingMinutes": 9,
+      "palette": {
+        "paper": "#F8F6F1",
+        "ink": "#1A1917",
+        "ink2": "#2E2B27",
+        "mute": "#57524B",
+        "accent": "#0F766E",
+        "accent2": "#B45309",
+        "bandBg": "#122624",
+        "bandInk": "#F7F5F0"
+      }
+    },
     {
       "id": "033",
       "number": "033",
